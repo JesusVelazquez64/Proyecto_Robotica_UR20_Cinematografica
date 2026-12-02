@@ -160,6 +160,26 @@ a:focus-visible {
   line-height: 1.65;
 }
 
+.mission-intro {
+  max-width: 62rem;
+  padding: 1.5rem 0 1rem;
+}
+
+.mission-intro h2 {
+  margin: 0 0 .8rem;
+  color: #fff !important;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.mission-intro p {
+  margin: 0 0 1rem;
+  color: #cbd5e1 !important;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
 .mission-section-heading h2 {
   margin: 0 0 .65rem;
   color: #fff !important;

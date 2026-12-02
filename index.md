@@ -7,8 +7,14 @@ nav_order: 1
 <section class="mission-hero" aria-labelledby="mission-title">
   <div class="mission-hero__copy">
     <h1 id="mission-title">Sistema de Motion Control Cinematográfico mediante Cinemática Inversa, Planificación de Trayectorias y Sincronización de Escena en UR20</h1>
-    <p class="mission-hero__lead">Entrega final práctica de la asignatura de Robótica, que integra modelado y control de manipuladores —cinemática directa e inversa, control cinemático y planificación de trayectorias— mediante una arquitectura acoplada entre MATLAB/Simulink y RoboDK para comandar un UR20. Orientado a la innovación, el proyecto adapta este robot de seis grados de libertad y 1.750 mm de alcance como cámara robótica, capaz de ejecutar movimientos suaves, precisos y sincronizados en un gemelo digital. La propuesta se inspira en sistemas de motion control cinematográfico como la Dykstraflex, utilizada para filmar Star Wars.</p>
   </div>
+</section>
+
+<section class="mission-intro" aria-labelledby="project-introduction">
+  <h2 id="project-introduction">Introducción</h2>
+  <p>El presente proyecto corresponde a la entrega final práctica de la asignatura de Robótica y tiene como propósito integrar los fundamentos del modelado y control de manipuladores —cinemática directa, cinemática inversa, control cinemático y planificación de trayectorias— dentro de una arquitectura acoplada entre <strong>MATLAB/Simulink</strong> y <strong>RoboDK</strong> para comandar un robot de la familia Universal Robots.</p>
+  <p>Para este desarrollo se asignó el manipulador <strong>UR20</strong>, orientando su aplicación hacia el área de <strong>innovación</strong>. Gracias a sus seis grados de libertad y a su amplio espacio de trabajo ($1750\text{ mm}$ de alcance), esta plataforma ofrece la libertad espacial necesaria para explorar aplicaciones fuera de las tareas industriales convencionales de manufactura o ensamblaje.</p>
+  <p>La propuesta se inspira en la historia de los efectos visuales en el cine, particularmente en el desarrollo de los sistemas de control de movimiento (<em>motion control</em>) creados para la filmación de <em>Star Wars</em>, como la cámara <strong>Dykstraflex</strong>. Tomando como referencia la capacidad de estos equipos para ejecutar desplazamientos espaciales precisos y repetibles alrededor de modelos a escala, el proyecto adapta el UR20 como un sistema de cámara robótica capaz de ejecutar trayectorias suaves y sincronizadas que emulan una toma cinematográfica dentro del gemelo digital.</p>
 </section>
 
 <section class="mission-chapters" aria-labelledby="chapters-heading">
