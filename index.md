@@ -6,58 +6,9 @@ nav_order: 1
 
 <section class="mission-hero" aria-labelledby="mission-title">
   <div class="mission-hero__copy">
-    <p class="mission-kicker">EXPEDIENTE DE MISIÓN · ROBÓTICA CINEMATOGRÁFICA</p>
-    <h1 id="mission-title">UR20:<br><span>cámara en órbita</span></h1>
-    <p class="mission-hero__lead">Configuración de trayectorias y cinemática inversa para mover una cámara montada en un UR20 a través de una escena virtual de naves en RoboDK.</p>
-    <dl class="mission-meta">
-      <div>
-        <dt>Plataforma</dt>
-        <dd>Robot colaborativo UR20</dd>
-      </div>
-      <div>
-        <dt>Entorno</dt>
-        <dd>RoboDK · escena virtual</dd>
-      </div>
-      <div>
-        <dt>Objetivo</dt>
-        <dd>Recorrido de cámara cinematográfico</dd>
-      </div>
-    </dl>
+    <h1 id="mission-title">Sistema de Motion Control Cinematográfico mediante Cinemática Inversa, Planificación de Trayectorias y Sincronización de Escena en UR20</h1>
+    <p class="mission-hero__lead">Proyecto de control de movimiento cinematográfico para un UR20 que integra cinemática inversa, planificación de trayectorias y sincronización de escena en RoboDK.</p>
   </div>
-  <div class="mission-visual" role="img" aria-label="Representación esquemática de una cámara robótica en una escena espacial">
-    <div class="mission-visual__orbit mission-visual__orbit--outer"></div>
-    <div class="mission-visual__orbit mission-visual__orbit--inner"></div>
-    <span class="mission-visual__star mission-visual__star--one"></span>
-    <span class="mission-visual__star mission-visual__star--two"></span>
-    <span class="mission-visual__star mission-visual__star--three"></span>
-    <div class="mission-visual__rig">
-      <span class="mission-visual__arm"></span>
-      <span class="mission-visual__camera">CAM</span>
-    </div>
-    <p>UR20 <span>·</span> RIG DE CÁMARA</p>
-  </div>
-</section>
-
-<section class="mission-intro" aria-labelledby="project-overview">
-  <p class="mission-kicker">EL PROYECTO</p>
-  <h2 id="project-overview">Una toma virtual, planificada en el espacio articular</h2>
-  <p>El proyecto utiliza un UR20 con una cámara montada en el extremo del robot para recorrer virtualmente una escena construida en RoboDK. La documentación reúne la configuración del conjunto robot-cámara, el planteamiento de la cinemática inversa, el diseño de trayectorias y la preparación de la captura con modelos de naves.</p>
-</section>
-
-<section class="mission-objectives" aria-labelledby="objectives-heading">
-  <div class="mission-section-heading">
-    <div>
-      <p class="mission-kicker">OBJETIVOS DE LA MISIÓN</p>
-      <h2 id="objectives-heading">Del modelo a la toma</h2>
-    </div>
-    <p>Modelar · Resolver · Planificar · Capturar</p>
-  </div>
-  <ul>
-    <li>Definir la relación entre el robot UR20, la herramienta de cámara y los marcos de referencia de la escena.</li>
-    <li>Configurar y validar soluciones de cinemática inversa para las poses de cámara requeridas.</li>
-    <li>Planificar un recorrido continuo que encuadre los modelos de naves de acuerdo con la intención cinematográfica.</li>
-    <li>Documentar la simulación y la evidencia de la captura virtual realizada en RoboDK.</li>
-  </ul>
 </section>
 
 <section class="mission-chapters" aria-labelledby="chapters-heading">
@@ -90,10 +41,4 @@ nav_order: 1
       <span class="mission-chapter__text"><strong>Simulación y resultados</strong><small>Captura, evaluación y conclusiones</small></span>
     </a>
   </div>
-</section>
-
-<section class="mission-note" aria-labelledby="status-heading">
-  <p class="mission-kicker">ESTADO DEL EXPEDIENTE</p>
-  <h2 id="status-heading">Arquitectura documentada; validación pendiente</h2>
-  <p>Ya se encuentra incorporada la configuración cinemática, las poses de trayectoria, los métodos inversos y la coreografía de naves descritos en el proyecto. Restan validar en la estación real o virtual el TCP de cámara, los resultados articulares, el encuadre final y el material audiovisual de entrega.</p>
 </section>

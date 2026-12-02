@@ -129,15 +129,8 @@ a:focus-visible {
 }
 
 .mission-hero {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(16rem, .9fr);
-  align-items: center;
-  gap: 2.5rem;
-  min-height: 25rem;
-  padding: 1.25rem 0 2.5rem;
+  padding: 1.25rem 0 2rem;
   border-bottom: 1px solid var(--space-line);
-  overflow: hidden;
 }
 
 .mission-kicker {
@@ -150,196 +143,29 @@ a:focus-visible {
 }
 
 .mission-hero h1 {
+  max-width: 62rem;
   margin: 0;
   color: #fff !important;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.8rem, 6vw, 4.7rem);
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
   font-weight: 400;
-  line-height: .98;
-}
-
-.mission-hero h1 span {
-  color: var(--space-gold) !important;
+  line-height: 1.12;
 }
 
 .mission-hero__lead {
-  max-width: 34rem;
-  margin: 1.2rem 0 1.8rem;
+  max-width: 48rem;
+  margin: 1rem 0 0;
   color: #d6deea !important;
   font-size: 1.08rem;
   line-height: 1.65;
 }
 
-.mission-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.2rem;
-  margin: 0;
-  padding-top: 1rem;
-  border-top: 1px solid var(--space-line);
-}
-
-.mission-meta div {
-  min-width: 9rem;
-}
-
-.mission-meta dt {
-  color: var(--space-blue);
-  font-family: "Courier New", monospace;
-  font-size: .72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.mission-meta dd {
-  margin: .25rem 0 0;
-  color: #fff;
-  font-size: .9rem;
-}
-
-.mission-visual {
-  position: relative;
-  display: grid;
-  min-height: 20rem;
-  place-items: center;
-  border: 1px solid rgba(121, 200, 242, .24);
-  background:
-    radial-gradient(ellipse at center, rgba(42, 91, 126, .22), transparent 62%),
-    linear-gradient(135deg, rgba(17, 28, 43, .9), rgba(8, 11, 18, .8));
-  overflow: hidden;
-}
-
-.mission-visual::before,
-.mission-visual::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  pointer-events: none;
-}
-
-.mission-visual::before {
-  background-image:
-    radial-gradient(1px 1px at 19% 23%, #fff 50%, transparent 100%),
-    radial-gradient(1px 1px at 73% 16%, #fff 50%, transparent 100%),
-    radial-gradient(1px 1px at 82% 72%, #fff 50%, transparent 100%),
-    radial-gradient(1px 1px at 26% 81%, #fff 50%, transparent 100%);
-  opacity: .6;
-}
-
-.mission-visual::after {
-  inset: 13%;
-  border: 1px solid rgba(245, 202, 88, .13);
-  border-radius: 50%;
-  transform: rotate(-24deg) scaleY(.55);
-}
-
-.mission-visual__orbit {
-  position: absolute;
-  border: 1px solid rgba(121, 200, 242, .3);
-  border-radius: 50%;
-  transform: rotate(-24deg) scaleY(.48);
-}
-
-.mission-visual__orbit--outer {
-  width: 76%;
-  height: 76%;
-}
-
-.mission-visual__orbit--inner {
-  width: 48%;
-  height: 48%;
-  border-color: rgba(245, 202, 88, .4);
-  transform: rotate(35deg) scaleY(.65);
-}
-
-.mission-visual__star {
-  position: absolute;
-  z-index: 1;
-  width: .3rem;
-  height: .3rem;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 1rem .25rem rgba(121, 200, 242, .55);
-}
-
-.mission-visual__star--one { top: 24%; left: 21%; }
-.mission-visual__star--two { top: 34%; right: 17%; }
-.mission-visual__star--three { bottom: 23%; left: 31%; }
-
-.mission-visual__rig {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  width: 8rem;
-  height: 8rem;
-  place-items: center;
-  border: 1px solid rgba(245, 202, 88, .55);
-  border-radius: 50%;
-  background: rgba(8, 11, 18, .78);
-  box-shadow: 0 0 3rem rgba(121, 200, 242, .16);
-}
-
-.mission-visual__arm {
-  position: absolute;
-  width: 3.8rem;
-  height: 1px;
-  background: var(--space-blue);
-  transform: rotate(-38deg) translateX(-1.35rem);
-  transform-origin: right center;
-}
-
-.mission-visual__camera {
-  display: grid;
-  width: 3.2rem;
-  height: 2rem;
-  place-items: center;
-  border: 1px solid var(--space-gold);
-  border-radius: .2rem;
-  background: #121b27;
-  color: var(--space-gold-bright);
-  font-family: "Courier New", monospace;
-  font-size: .7rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-}
-
-.mission-visual > p {
-  position: absolute;
-  z-index: 2;
-  right: 1rem;
-  bottom: .65rem;
-  margin: 0;
-  color: var(--space-muted) !important;
-  font-family: "Courier New", monospace;
-  font-size: .68rem;
-  letter-spacing: .12em;
-}
-
-.mission-visual > p span {
-  color: var(--space-gold);
-}
-
-.mission-intro {
-  max-width: 51rem;
-  padding: 2rem 0 1.5rem;
-}
-
-.mission-intro h2,
-.mission-section-heading h2,
-.mission-note h2 {
+.mission-section-heading h2 {
   margin: 0 0 .65rem;
   color: #fff !important;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.8rem;
   font-weight: 400;
-}
-
-.mission-intro > p:last-child,
-.mission-note > p:last-child {
-  margin-bottom: 0;
-  color: #cbd5e1 !important;
-  font-size: 1rem;
-  line-height: 1.75;
 }
 
 .mission-section-heading {
@@ -364,24 +190,9 @@ a:focus-visible {
   font-size: .85rem;
 }
 
-.mission-objectives,
-.mission-chapters,
-.mission-note {
+.mission-chapters {
   padding: 1.5rem 0 2rem;
   border-top: 1px solid var(--space-line);
-}
-
-.mission-objectives ul {
-  padding-left: 1.3rem;
-}
-
-.mission-objectives li {
-  padding: .25rem 0;
-  line-height: 1.55;
-}
-
-.mission-objectives li::marker {
-  color: var(--space-gold);
 }
 
 .mission-chapter-grid {
@@ -431,14 +242,6 @@ a:focus-visible {
   color: var(--space-muted);
   font-size: .84rem;
   line-height: 1.45;
-}
-
-.mission-note {
-  margin-bottom: 1rem;
-}
-
-.mission-note h2 {
-  font-size: 1.55rem;
 }
 
 .page-content table,
@@ -502,16 +305,6 @@ a:focus-visible {
 }
 
 @media (max-width: 52rem) {
-  .mission-hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-    padding-top: .5rem;
-  }
-
-  .mission-visual {
-    min-height: 17rem;
-  }
-
   .mission-section-heading {
     display: block;
   }
@@ -527,11 +320,6 @@ a:focus-visible {
   }
 
   .mission-hero h1 {
-    font-size: 2.65rem;
-  }
-
-  .mission-meta {
-    display: grid;
-    gap: .8rem;
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
   }
 }
