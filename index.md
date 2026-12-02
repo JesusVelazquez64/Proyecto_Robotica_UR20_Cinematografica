@@ -32,7 +32,7 @@ nav_order: 1
     </a>
     <a class="mission-chapter" href="{{ '/02-setup-robodk/' | relative_url }}">
       <span class="mission-chapter__number">02</span>
-      <span class="mission-chapter__text"><strong>Setup de RoboDK</strong><small>Gemelo digital, cámara y modelos de la escena</small></span>
+      <span class="mission-chapter__text"><strong>Setup de RoboDK</strong><small>Gemelo digital, cámara, modelos y coreografía de la escena</small></span>
     </a>
     <a class="mission-chapter" href="{{ '/03-integracion-simulink/' | relative_url }}">
       <span class="mission-chapter__number">03</span>
@@ -46,12 +46,8 @@ nav_order: 1
       <span class="mission-chapter__number">05</span>
       <span class="mission-chapter__text"><strong>Trayectorias de cámara</strong><small>Planificación y continuidad del recorrido</small></span>
     </a>
-    <a class="mission-chapter" href="{{ '/04-escena-robodk/' | relative_url }}">
-      <span class="mission-chapter__number">06</span>
-      <span class="mission-chapter__text"><strong>Escena en RoboDK</strong><small>Estación virtual, naves y composición</small></span>
-    </a>
     <a class="mission-chapter" href="{{ '/05-simulacion-resultados/' | relative_url }}">
-      <span class="mission-chapter__number">07</span>
+      <span class="mission-chapter__number">06</span>
       <span class="mission-chapter__text"><strong>Simulación y resultados</strong><small>Captura, evaluación y conclusiones</small></span>
     </a>
   </div>

@@ -413,4 +413,4 @@ En conjunto, la ejecución de cada instante sigue esta secuencia:
 4. `cin_dir` usa el mismo `q` para calcular `(x, y, z)` y contrastarlo con `(xd, yd, zd)`.
 5. Un bloque separado pasa `t` a `Mover_Destructores_Simulink`, que actualiza las poses de las naves en RoboDK.
 
-La coreografía también se describe en [Escena en RoboDK]({{ '/04-escena-robodk/' | relative_url }}). El flujo general de simulación y sus resultados se presentan en [Simulación y resultados]({{ '/05-simulacion-resultados/' | relative_url }}).
+La composición y la coreografía de la estación se describen en [Setup de RoboDK]({{ '/02-setup-robodk/' | relative_url }}). El flujo general de simulación y sus resultados se presentan en [Simulación y resultados]({{ '/05-simulacion-resultados/' | relative_url }}).

@@ -81,4 +81,26 @@ Los siguientes visores muestran los modelos incorporados a la estación. Puedes 
 
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 
-Con el robot, la cámara y las tres naves incorporados quedó formada la estación virtual para la toma. La animación de los objetos y su sincronización con el movimiento de cámara se explican en [Escena en RoboDK]({{ '/04-escena-robodk/' | relative_url }}); la conexión con el robot se describe en [Configuración del UR20]({{ '/01-configuracion-ur20/' | relative_url }}).
+## Composición y movimiento de la escena
+
+La estación reúne el UR20 con la cámara montada en su herramienta y las tres naves ubicadas en el marco de la escena. Al conectar MATLAB con RoboDK, el programa localiza los objetos por los nombres de la tabla anterior y guarda sus poses absolutas iniciales con `PoseAbs()`. Esas poses sirven como referencia para calcular los desplazamientos durante la toma.
+
+La coreografía utiliza el mismo tiempo `t` que la trayectoria de cámara. En cada intervalo se desplaza una nave mientras las demás conservan la última pose que recibieron:
+
+| Intervalo de `t` | Objeto en movimiento | Desplazamiento aplicado |
+|:--|:--|:--|
+| `t < 2 s` | Ninguno; se restauran las poses iniciales de las tres naves | 0 mm |
+| `2 <= t < 8 s` | Destructor imperial 1 | En dirección `Y+`, hasta `1250 * 16 = 20000 mm` |
+| `8 <= t < 14 s` | Venator | En dirección `Y+`, hasta `1000 mm` |
+| `14 <= t < 18 s` | Destructor imperial 2 | En dirección `Y-`, hasta `-1000 mm` |
+| `t >= 18 s` | Ninguno; no hay una rama de actualización para este intervalo | Las naves mantienen la última pose alcanzada |
+
+El desplazamiento de cada tramo se calcula con una interpolación lineal normalizada `u = (t - inicio) / (fin - inicio)` y se aplica sobre la pose original del objeto:
+
+```matlab
+obj.setPoseAbs(transl(0, u * desplazamiento, 0) * poseOriginal);
+```
+
+Al usar la pose original como referencia, el desplazamiento depende del tiempo actual y no se acumula entre llamadas. Los desplazamientos están definidos en milímetros; el valor `1250 * 16` del primer destructor equivale a `20000 mm` y conviene contrastarlo con la escala prevista para la estación.
+
+La función `Mover_Destructores_Step` realiza la conexión, conserva las poses de referencia y actualiza cada objeto. El bloque adaptador que la llama desde Simulink y el código completo están descritos en [Integración MATLAB/Simulink]({{ '/03-integracion-simulink/' | relative_url }}). La conexión del robot con MATLAB se explica en [Configuración del UR20]({{ '/01-configuracion-ur20/' | relative_url }}).
