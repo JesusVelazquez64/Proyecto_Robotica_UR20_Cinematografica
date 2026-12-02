@@ -34,20 +34,24 @@ nav_order: 1
       <span class="mission-chapter__number">02</span>
       <span class="mission-chapter__text"><strong>Setup de RoboDK</strong><small>Gemelo digital, cámara y modelos de la escena</small></span>
     </a>
-    <a class="mission-chapter" href="{{ '/02-cinematica-inversa/' | relative_url }}">
+    <a class="mission-chapter" href="{{ '/03-integracion-simulink/' | relative_url }}">
       <span class="mission-chapter__number">03</span>
+      <span class="mission-chapter__text"><strong>Integración MATLAB/Simulink</strong><small>Marcos, cinemática directa y envío de juntas</small></span>
+    </a>
+    <a class="mission-chapter" href="{{ '/02-cinematica-inversa/' | relative_url }}">
+      <span class="mission-chapter__number">04</span>
       <span class="mission-chapter__text"><strong>Cinemática inversa</strong><small>Poses objetivo, soluciones y validación</small></span>
     </a>
     <a class="mission-chapter" href="{{ '/03-trayectorias/' | relative_url }}">
-      <span class="mission-chapter__number">04</span>
+      <span class="mission-chapter__number">05</span>
       <span class="mission-chapter__text"><strong>Trayectorias de cámara</strong><small>Planificación y continuidad del recorrido</small></span>
     </a>
     <a class="mission-chapter" href="{{ '/04-escena-robodk/' | relative_url }}">
-      <span class="mission-chapter__number">05</span>
+      <span class="mission-chapter__number">06</span>
       <span class="mission-chapter__text"><strong>Escena en RoboDK</strong><small>Estación virtual, naves y composición</small></span>
     </a>
     <a class="mission-chapter" href="{{ '/05-simulacion-resultados/' | relative_url }}">
-      <span class="mission-chapter__number">06</span>
+      <span class="mission-chapter__number">07</span>
       <span class="mission-chapter__text"><strong>Simulación y resultados</strong><small>Captura, evaluación y conclusiones</small></span>
     </a>
   </div>

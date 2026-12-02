@@ -71,53 +71,10 @@ end
 end
 ```
 
-## Marcos de referencia
-
-El flujo utiliza las posiciones cartesianas `(xd, yd, zd)` respecto al marco de trabajo empleado por el bloque de cinemática inversa. La orientación de cámara se representa mediante el vector de la matriz de orientación `[n o a]`, de acuerdo con las tres orientaciones definidas a lo largo de la toma.
-
-El modelo cinemático se basa en los siguientes parámetros DH del UR20:
-
-| Eslabón | a | d | alpha |
-|:--|--:|--:|--:|
-| 1 | 0 | 0.2363 m | π/2 |
-| 2 | -0.8620 m | 0 | 0 |
-| 3 | -0.7287 m | 0 | 0 |
-| 4 | 0 | 0.2010 m | π/2 |
-| 5 | 0 | 0.1593 m | -π/2 |
-| 6 | 0 | 0.1543 m | 0 |
-
-Los parámetros compactos empleados por las funciones inversas son `a2 = -0.8620`, `a3 = -0.7287`, `d1 = 0.2363`, `d4 = 0.2010`, `d5 = 0.1593` y `d6 = 0.1543`.
-
-## Cinemática directa
-
-Para comprobar las soluciones articulares se construyen las matrices homogéneas `T01` a `T56` con los parámetros DH anteriores. La posición obtenida se extrae de `CD_UR20(1:3,4)`.
-
-```matlab
-CD_UR20 = T01 * T12 * T23 * T34 * T45 * T56;
-x = CD_UR20(1,4);
-y = CD_UR20(2,4);
-z = CD_UR20(3,4);
-```
-
-La salida corresponde a la posición del extremo calculada a partir del vector de articulaciones recibido por la función de cinemática directa.
-
-## Envío de posiciones a RoboDK
-
-La función `Mover_UR20` convierte las juntas de radianes a grados y las entrega a RoboDK mediante `RoboDK_moveRobot_UR20`:
-
-```matlab
-r1_q1 = rad2deg(q(1));
-r1_q2 = rad2deg(q(2));
-r1_q3 = rad2deg(q(3));
-r1_q4 = rad2deg(q(4));
-r1_q5 = rad2deg(q(5));
-r1_q6 = rad2deg(q(6));
-
-joints_r1 = [r1_q1 r1_q2 r1_q3 r1_q4 r1_q5 r1_q6];
-RoboDK_moveRobot_UR20(joints_r1);
-```
+Los marcos de referencia, la cinemática directa y el envío de posiciones se presentan en [Integración MATLAB/Simulink]({{ '/03-integracion-simulink/' | relative_url }}), como base para entender la integración final.
 
 ## Comprobaciones
 
-- [ ] Confirmar que la estación tiene un robot llamado `UR20` y que MATLAB conecta con él.
-- [ ] Comprobar que la cinemática directa reproduce las posiciones objetivo.
+- [x] La conexión entre MATLAB y RoboDK se estableció correctamente.
+- [x] Se pudo conectar con el robot UR20 de la estación.
+- [x] Se enviaron al robot posiciones articulares específicas y el UR20 adoptó las configuraciones indicadas.
