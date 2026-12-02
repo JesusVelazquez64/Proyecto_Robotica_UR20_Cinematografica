@@ -6,62 +6,42 @@ nav_order: 3
 
 # Setup de RoboDK
 
-Esta guía prepara la estación virtual que utiliza la conexión MATLAB–RoboDK descrita en [Configuración del UR20]({{ '/01-configuracion-ur20/' | relative_url }}). Guarda la estación como un archivo `.rdk` dentro de la carpeta del proyecto para poder reutilizarla.
+Para construir la escena virtual en RoboDK incorporamos el gemelo digital del UR20, la cámara y los modelos de las naves. Esta estación permitió visualizar el montaje cinematográfico y fue la escena utilizada desde MATLAB/Simulink.
 
-## Descargar e insertar el gemelo digital del UR20
+## Robot y montaje de la cámara
 
-1. Abre RoboDK y utiliza **File → Open online library** (o **Open online library**, según la versión).
-2. Busca **UR20** en la biblioteca de robots de RoboDK y selecciona el modelo de Universal Robots.
-3. Descarga o abre el modelo y añádelo a una estación nueva. Si la biblioteca ofrece varios modelos, elige el UR20 estándar y comprueba que tenga seis ejes.
-4. Cambia el nombre del elemento del robot a `UR20`. Las funciones de MATLAB buscan ese nombre exacto.
-5. Guarda la estación y verifica que el robot se muestre correctamente antes de añadir la escena.
+Utilizamos el modelo de robot [`UR20.robot`]({{ '/UR20.robot' | relative_url }}) incluido en el proyecto y lo agregamos a la estación de RoboDK con el nombre `UR20`, que es el nombre que buscan las funciones de conexión de MATLAB.
 
-La biblioteca y las opciones de menú pueden variar entre versiones de RoboDK. Si el robot ya está instalado localmente, se puede añadir desde la biblioteca local en vez de volver a descargarlo.
+Como cámara empleamos una Intel RealSense D435, representada con el modelo CAD [`Intel-RealSense-D435-Camera.sld`]({{ '/Intel-RealSense-D435-Camera.sld' | relative_url }}). La cámara se incorporó como herramienta en el extremo del robot. Al colocarla, ajustamos su posición respecto a la brida para que no quedara incrustada en ella: es necesario dejar el espacio suficiente entre ambos modelos para evitar colisiones y para que el montaje visual sea coherente. También orientamos el eje óptico hacia la escena de las naves.
 
-## Añadir la cámara Intel RealSense D435
+## Parámetros de la cámara en RoboDK
 
-La cámara del proyecto es una **Intel RealSense D435**. Para representar su montaje, importa un modelo CAD de la cámara si está disponible en los recursos de Intel RealSense; si no, utiliza una geometría simplificada con las dimensiones exteriores como referencia. Una geometría en RoboDK sirve para visualizar el montaje: no simula por sí sola la captura de profundidad ni las imágenes de una RealSense física.
+Configuramos la vista de cámara para obtener el encuadre y la representación deseados durante la simulación:
 
-| Especificación de la D435 | Valor de referencia |
+| Parámetro | Configuración utilizada | Función en la escena |
+|:--|:--|:--|
+| Longitud focal | 5.00 mm | Define la distancia óptica entre la lente y el sensor y afecta el aumento de la toma. |
+| Tamaño de píxel | 2.481 µm | Define la dimensión de cada píxel del sensor virtual para calcular la escala de proyección. |
+| Campo de visión (FOV) | 30.00° | Delimita el ángulo de la toma; el ángulo cerrado concentra el encuadre en las naves y evita el aspecto de gran angular. |
+| Distancia de trabajo / plano lejano | 40000.0 mm (40 m) | Establece el límite de recorte lejano para que los objetos de la escena sigan visibles hasta esa distancia. |
+| Tamaño de sensor fijado | Desactivado; vista de 640 × 480 px | Mantiene desactivada la resolución fija y utiliza una proporción base 4:3 para la vista previa. |
+| Vista de perspectiva | Activada | Usa proyección en perspectiva para representar la profundidad de la escena. |
+| Tipo de vista | Color | Muestra la salida RGB en lugar de una vista de profundidad o escala de grises. |
+| Vista del muelle | Desactivada | Mantiene la visualización de la cámara en una ventana flotante e independiente de la interfaz principal. |
+| Parámetros de luz | Desactivados; color por defecto | Deja la iluminación y el fondo bajo la configuración global de la estación. |
+
+Estos valores corresponden a la configuración de visualización utilizada en RoboDK para la simulación; no representan necesariamente los límites físicos de captura de la cámara.
+
+## Modelos de las naves
+
+Incorporamos los modelos 3D disponibles en el proyecto: [`star_wars_imperial_ii_star_destroyer.glb`]({{ '/star_wars_imperial_ii_star_destroyer.glb' | relative_url }}) y [`venator_class_star_destroyer.glb`]({{ '/venator_class_star_destroyer.glb' | relative_url }}). El destructor imperial se agregó como dos instancias para representar las dos naves de ese tipo; el modelo Venator se añadió como una tercera nave. Ajustamos su escala y poses iniciales para componer la escena junto al UR20.
+
+En RoboDK asignamos a los objetos los nombres que utiliza el código para identificarlos y animarlos:
+
+| Nombre del objeto | Modelo utilizado |
 |:--|:--|
-| Profundidad: resolución máxima | 1280 × 720 |
-| Profundidad: frecuencia máxima | Hasta 90 fps |
-| Campo de visión de profundidad | 87° × 58° |
-| RGB: resolución máxima | 1920 × 1080 |
-| RGB: frecuencia máxima | Hasta 30 fps |
-| Alcance de profundidad | Aproximadamente 0.2–10 m; depende de la escena y las condiciones de captura |
+| `star_wars_imperial_ii_star_destroyer` | Primera instancia del destructor imperial |
+| `star_wars_imperial_ii_star_destroyer2` | Segunda instancia del destructor imperial |
+| `venator_class_star_destroyer` | Nave clase Venator |
 
-Los máximos de resolución y frecuencia no necesariamente se alcanzan de forma simultánea; consulta la ficha técnica de la variante exacta antes de usar estos valores para dimensionar una captura real.
-
-### Montaje en RoboDK
-
-1. Importa la geometría de la cámara o crea un modelo visual simplificado.
-2. Adjunta el modelo al `Tool` del UR20 (o al marco de herramienta que use la estación).
-3. Ajusta la traslación y orientación para que el eje óptico apunte a la escena. Registra el TCP y el marco de cámara utilizados; la cinemática y las poses deben referirse a marcos compatibles.
-4. Recorre visualmente la trayectoria y comprueba que la cámara conserve el encuadre y no atraviese el robot ni los objetos.
-
-## Cargar los modelos de la escena
-
-Importa los modelos 3D de las naves mediante la opción de abrir/importar objeto de RoboDK. Los formatos CAD y de malla habituales incluyen STEP, IGES, STL y OBJ. Si un modelo no aparece en la biblioteca de RoboDK, descárgalo desde la fuente de sus recursos y conviértelo a un formato que RoboDK pueda importar.
-
-Después de importar cada archivo:
-
-1. Ajusta la escala y las unidades para que coincidan con la estación; revisa que el tamaño sea razonable respecto al robot.
-2. Coloca el modelo y define su pose inicial en el marco de la estación.
-3. Renombra cada objeto exactamente como lo esperan las funciones que animan la escena:
-
-| Nombre en RoboDK | Modelo |
-|:--|:--|
-| `star_wars_imperial_ii_star_destroyer` | Destructor imperial 1 |
-| `star_wars_imperial_ii_star_destroyer2` | Destructor imperial 2 |
-| `venator_class_star_destroyer` | Destructor clase Venator |
-
-Los nombres distinguen mayúsculas y minúsculas y deben coincidir con los del programa. La coreografía y los desplazamientos de los objetos se detallan en [Escena en RoboDK]({{ '/04-escena-robodk/' | relative_url }}).
-
-## Validación de la estación
-
-- [ ] El robot UR20 está cargado y su elemento se llama `UR20`.
-- [ ] La cámara está unida al marco de herramienta correcto, con su orientación y TCP documentados.
-- [ ] Los modelos están a escala, tienen poses iniciales y conservan los nombres esperados.
-- [ ] La escena está guardada en un archivo `.rdk`.
-- [ ] La estación abre sin errores y puede utilizarse desde las funciones de conexión de MATLAB.
+Con el robot, la cámara y las tres naves incorporados quedó formada la estación virtual para la toma. La animación de los objetos y su sincronización con el movimiento de cámara se explican en [Escena en RoboDK]({{ '/04-escena-robodk/' | relative_url }}); la conexión con el robot se describe en [Configuración del UR20]({{ '/01-configuracion-ur20/' | relative_url }}).

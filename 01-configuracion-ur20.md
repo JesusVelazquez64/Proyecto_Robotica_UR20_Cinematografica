@@ -71,8 +71,6 @@ end
 end
 ```
 
-Los marcos de referencia, la cinemática directa y el envío de posiciones se presentan en [Integración MATLAB/Simulink]({{ '/03-integracion-simulink/' | relative_url }}), como base para entender la integración final.
-
 ## Comprobaciones
 
 - [x] La conexión entre MATLAB y RoboDK se estableció correctamente.
