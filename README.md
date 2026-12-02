@@ -14,11 +14,79 @@ El sitio está construido con Jekyll y el tema [Just the Docs](https://just-the-
 
 ## Conexión MATLAB–RoboDK
 
-Los archivos MATLAB de conexión con el robot están en la raíz del repositorio:
+Los archivos MATLAB de conexión con el robot están en la raíz del repositorio. Puedes abrir el código aquí mismo o seguir el enlace al archivo original:
 
-- [`RoboDK_getRobot_UR20.m`](./RoboDK_getRobot_UR20.m): conecta con RoboDK y obtiene el elemento `UR20`.
-- [`RoboDK_Joints_UR20.m`](./RoboDK_Joints_UR20.m): devuelve las articulaciones actuales del robot.
-- [`RoboDK_moveRobot_UR20.m`](./RoboDK_moveRobot_UR20.m): envía una configuración de seis articulaciones para ejecutar un movimiento articular.
+### [`RoboDK_getRobot_UR20.m`](./RoboDK_getRobot_UR20.m)
+
+Conecta con RoboDK y obtiene el elemento `UR20`.
+
+```matlab
+function robot_item = RoboDK_getRobot_UR20()
+
+persistent RDK
+persistent robot
+
+if isempty(robot)
+    RDK = Robolink();
+    RDK.setRunMode(1);  %SIMULACION
+%     RDK.setRunMode(6); %REAL
+    robot = RDK.Item('UR20');
+    if robot.Valid() == 0
+        error('No robot selected or available');
+    end
+    fprintf('Robot selected: %s\n', robot.Name());
+end
+
+robot_item = robot;
+```
+
+### [`RoboDK_Joints_UR20.m`](./RoboDK_Joints_UR20.m)
+
+Devuelve las articulaciones actuales del robot.
+
+```matlab
+function q_robot = RoboDK_Joints_UR20()
+
+robot = RoboDK_getRobot_UR20();
+q_robot = robot.Joints();
+```
+
+### [`RoboDK_moveRobot_UR20.m`](./RoboDK_moveRobot_UR20.m)
+
+Envía una configuración de seis articulaciones para ejecutar un movimiento articular.
+
+```matlab
+function RoboDK_moveRobot_UR20(q)
+
+persistent robot
+
+try
+    % Crear conexión solamente una vez
+    if isempty(robot)
+        robot = RoboDK_getRobot_UR20();
+    end
+
+    % Asegurar vector fila de 6 articulaciones
+    q = reshape(double(q),1,6);
+
+    %fprintf('Enviando movimiento a RoboDK...\n');
+    %disp(q);
+
+    % Ejecutar movimiento
+    robot.MoveJ(q);
+
+catch ME
+  %  fprintf('Error de comunicacion con RoboDK:\n');
+   % disp(ME.message);
+
+    % Reiniciar referencia para intentar reconectar
+    robot = [];
+
+    %rethrow(ME);
+end
+
+end
+```
 
 Para utilizarlos, MATLAB debe tener disponible la API de RoboDK y la estación debe contener un robot llamado `UR20`. La [configuración del UR20](./01-configuracion-ur20.md) describe cómo se integran en el flujo del proyecto.
 
