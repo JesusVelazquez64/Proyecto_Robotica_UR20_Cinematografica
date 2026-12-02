@@ -84,6 +84,88 @@ RoboDK_moveRobot_UR20(joints_r1);
 
 La interfaz de RoboDK ejecuta el movimiento articular y permite visualizar la configuración calculada en el gemelo digital. La conexión y el envío de posiciones específicas al UR20 se probaron correctamente.
 
+## Movimiento de las naves desde Simulink
+
+Además de mover el UR20, el modelo final actualiza las poses de las naves usando el mismo tiempo de simulación `t`. Para ello, un bloque MATLAB Function invoca `Mover_Destructores_Step` como función externa:
+
+```matlab
+function Mover_Destructores_Simulink(t)
+%#codegen
+coder.extrinsic('Mover_Destructores_Step');
+Mover_Destructores_Step(t);
+end
+```
+
+La función inicializa la conexión con RoboDK una sola vez, busca los tres objetos por sus nombres exactos y guarda sus poses absolutas originales. En cada intervalo mueve una nave con una interpolación lineal normalizada `u`, aplicando la traslación a partir de su pose inicial. Así el desplazamiento depende del tiempo y no se acumula de una llamada a la siguiente.
+
+La secuencia y las distancias definidas en el código son:
+
+| Intervalo de `t` | Objeto que se mueve | Desplazamiento máximo en Y |
+|:--|:--|--:|
+| `t < 2 s` | Los tres mantienen/restauran su pose original | 0 mm |
+| `2 <= t < 8 s` | Destructor imperial 1 | `1250 * 16 = 20000 mm` |
+| `8 <= t < 14 s` | Venator | `1000 mm` |
+| `14 <= t < 18 s` | Destructor imperial 2 | `-1000 mm` |
+
+En cada tramo solo se actualiza explícitamente la nave correspondiente; las otras conservan su última pose. Para `t >= 18 s` la función no define otra actualización, por lo que las naves permanecen en la última pose alcanzada. El desplazamiento de `20000 mm` del primer destructor es el valor literal del programa y debe contrastarse con la escala prevista para la estación.
+
+La implementación utilizada es:
+
+```matlab
+function Mover_Destructores_Step(t)
+
+persistent RDK obj1 obj2 obj3
+persistent poseOriginal1 poseOriginal2 poseOriginal3
+
+%% 1. CONEXION Y POSICIONES INICIALES (Solo una vez)
+if isempty(RDK)
+    RDK = Robolink();
+
+    obj1 = RDK.Item('star_wars_imperial_ii_star_destroyer', 5);
+    obj2 = RDK.Item('star_wars_imperial_ii_star_destroyer2', 5);
+    obj3 = RDK.Item('venator_class_star_destroyer', 5);
+
+    if ~obj1.Valid() || ~obj2.Valid() || ~obj3.Valid()
+        error('No se encontro alguna de las 3 naves en la estacion de RoboDK.');
+    end
+
+    poseOriginal1 = obj1.PoseAbs();
+    poseOriginal2 = obj2.PoseAbs();
+    poseOriginal3 = obj3.PoseAbs();
+
+    disp('Naves conectadas y poses originales guardadas.');
+end
+
+%% 2. DISTANCIAS DE DESPLAZAMIENTO (en mm)
+desp_max_1 = 1250 * 16;   % Destructor 1 (Y+)
+desp_max_3 = 1000;        % Venator (Y+)
+desp_max_2 = -1000;       % Destructor 2 (Y-)
+
+%% 3. COREOGRAFIA SINCRONIZADA CON t (Secuencia 1 -> 3 -> 2)
+if t < 2
+    obj1.setPoseAbs(poseOriginal1);
+    obj2.setPoseAbs(poseOriginal2);
+    obj3.setPoseAbs(poseOriginal3);
+
+elseif t >= 2 && t < 8
+    % SECUENCIA 1: Destructor Imperial 1 avanza en Y+
+    u = (t - 2) / (8 - 2);
+    obj1.setPoseAbs(transl(0, u * desp_max_1, 0) * poseOriginal1);
+
+elseif t >= 8 && t < 14
+    % SECUENCIA 3: Venator avanza en Y+
+    u = (t - 8) / (14 - 8);
+    obj3.setPoseAbs(transl(0, u * desp_max_3, 0) * poseOriginal3);
+
+elseif t >= 14 && t < 18
+    % SECUENCIA 2: Destructor Imperial 2 avanza en Y-
+    u = (t - 14) / (18 - 14);
+    obj2.setPoseAbs(transl(0, u * desp_max_2, 0) * poseOriginal2);
+end
+
+end
+```
+
 ## Flujo integrado
 
 En conjunto, la ejecución de cada instante sigue esta secuencia:
@@ -92,6 +174,6 @@ En conjunto, la ejecución de cada instante sigue esta secuencia:
 2. La cinemática inversa calcula `q` a partir de la pose objetivo.
 3. `Mover_UR20` convierte `q` a grados y envía el movimiento articular a RoboDK.
 4. `cin_dir` usa el mismo `q` para calcular `(x, y, z)` y contrastarlo con `(xd, yd, zd)`.
-5. El tiempo de simulación también se utiliza para coordinar el movimiento de las naves con la toma.
+5. Un bloque separado pasa `t` a `Mover_Destructores_Simulink`, que actualiza las poses de las naves en RoboDK.
 
-El flujo de simulación y los resultados del movimiento sincronizado se describen en [Simulación y resultados]({{ '/05-simulacion-resultados/' | relative_url }}).
+La coreografía también se describe en [Escena en RoboDK]({{ '/04-escena-robodk/' | relative_url }}). El flujo general de simulación y sus resultados se presentan en [Simulación y resultados]({{ '/05-simulacion-resultados/' | relative_url }}).
