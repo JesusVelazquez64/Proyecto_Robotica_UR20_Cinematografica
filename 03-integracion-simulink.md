@@ -6,7 +6,35 @@ nav_order: 4
 
 # Integración MATLAB/Simulink
 
-Esta sección reúne las convenciones y funciones que sirven de base para integrar el UR20 con el modelo final de Simulink. El flujo conecta las posiciones y orientaciones deseadas de la cámara con la cinemática inversa, y entrega las juntas calculadas a RoboDK mediante la interfaz MATLAB descrita en [Configuración del UR20]({{ '/01-configuracion-ur20/' | relative_url }}).
+Para integrar el UR20 con RoboDK partimos de una plantilla de Simulink proporcionada por el docente y la organizamos como un flujo de planificación, cálculo cinemático, movimiento y comprobación. El tiempo de simulación `t` coordina las etapas: determina la posición y orientación deseadas de la cámara, se usa en el cálculo de las juntas y también permite sincronizar el movimiento de los elementos de la escena.
+
+## Estructura del modelo de Simulink
+
+El diagrama se organizó alrededor de tres bloques funcionales:
+
+| Bloque o función | Entrada | Salida y función |
+|:--|:--|:--|
+| `Trayectorias_deseadas` | Tiempo `t` | Posición objetivo `(xd, yd, zd)` de la cámara. |
+| `Inverso` | `(xd, yd, zd, t)` | Vector articular `q` de seis juntas, en radianes. |
+| `Mover_UR20` y `cin_dir` | El mismo vector `q` | Envío de las juntas a RoboDK y cálculo de la posición cartesiana para validación, respectivamente. |
+
+Así, la salida de la cinemática inversa se ramifica: una rama mueve el gemelo digital y otra reconstruye la posición del extremo con cinemática directa. El diagrama permite observar simultáneamente el movimiento y la correspondencia entre la posición deseada y la calculada. La interfaz MATLAB–RoboDK utilizada por el bloque de movimiento se describe en [Configuración del UR20]({{ '/01-configuracion-ur20/' | relative_url }}).
+
+## Planificación de la trayectoria
+
+En `Trayectorias_deseadas(t)` combinamos puntos clave de encuadre definidos heurísticamente con segmentos interpolados mediante polinomios de quinto grado. El mismo cálculo se aplica por separado a los ejes `x`, `y` y `z`; los segmentos están construidos para llegar a sus extremos con velocidad y aceleración nulas. Durante algunos intervalos el robot mantiene una posición, y en otros se desplaza entre los puntos de la toma.
+
+La función entrega `(xd, yd, zd)` y la orientación se determina a partir del tiempo `t` en la función inversa. De este modo, posición y orientación siguen las fases de la toma. Los puntos, intervalos y matrices de orientación de la trayectoria están documentados en [Trayectorias de cámara]({{ '/03-trayectorias/' | relative_url }}) y [Cinemática inversa]({{ '/02-cinematica-inversa/' | relative_url }}).
+
+## Alternativas de cinemática inversa
+
+Para obtener `q` desarrollamos tres variantes geométricas en bloques MATLAB Function, usando los parámetros DH del UR20 que se muestran más adelante:
+
+1. **Búsqueda entre candidatos:** calcula hasta ocho configuraciones, descarta las que no cumplen las restricciones articulares o de altura del codo y elige una solución con menor cambio respecto a la postura anterior.
+2. **Selección mediante condicionales:** fija una rama de las soluciones geométricas según el intervalo temporal. Es una implementación más directa para comparar la configuración articular entre fases.
+3. **Suavizado de orientación:** interpola las rotaciones en ventanas de 1.5 s mediante una interpolación quíntica en `SO(3)` y selecciona una solución que favorece la continuidad y aplica restricciones adicionales. Esta variante tuvo un desarrollo exploratorio con apoyo de IA generativa, por lo que se presenta como comparación y no como método requerido para la entrega.
+
+Las alternativas se probaron como estrategias distintas; en el diagrama se conecta la función elegida a las dos ramas de salida. La lógica y las condiciones de cada variante se explican con más detalle en [Cinemática inversa]({{ '/02-cinematica-inversa/' | relative_url }}).
 
 ## Marcos de referencia y parámetros cinemáticos
 
@@ -27,7 +55,7 @@ Los parámetros compactos utilizados por las funciones cinemáticas son `a2 = -0
 
 ## Cinemática directa como validación
 
-La cinemática directa calcula la pose del extremo a partir de las seis juntas. Para obtener la posición se multiplican las matrices homogéneas de cada eslabón y se extrae la última columna de la matriz resultante:
+El bloque `cin_dir` recibe el vector `q` en radianes y calcula la pose del extremo mediante las matrices homogéneas de Denavit–Hartenberg. Para contrastar la posición resultante con la trayectoria deseada, se extrae la columna de traslación:
 
 ```matlab
 CD_UR20 = T01 * T12 * T23 * T34 * T45 * T56;
@@ -36,11 +64,11 @@ y = CD_UR20(2,4);
 z = CD_UR20(3,4);
 ```
 
-La posición calculada permite contrastar la solución articular de la cinemática inversa con la posición objetivo antes o durante la simulación.
+La posición `(x, y, z)` calculada permite contrastar la solución articular de la cinemática inversa con `(xd, yd, zd)` durante la simulación.
 
 ## Conversión y envío de juntas a RoboDK
 
-La cinemática inversa produce el vector de juntas `q` en radianes. Antes de enviarlo con `RoboDK_moveRobot_UR20`, la función `Mover_UR20` convierte cada junta a grados:
+La cinemática inversa produce el vector de juntas `q` en radianes. En el bloque `Mover_UR20`, las juntas se convierten a grados —unidad que utiliza RoboDK para `MoveJ`— y se llama a `RoboDK_moveRobot_UR20` mediante `coder.extrinsic`:
 
 ```matlab
 r1_q1 = rad2deg(q(1));
@@ -56,13 +84,14 @@ RoboDK_moveRobot_UR20(joints_r1);
 
 La interfaz de RoboDK ejecuta el movimiento articular y permite visualizar la configuración calculada en el gemelo digital. La conexión y el envío de posiciones específicas al UR20 se probaron correctamente.
 
-## Relación con el modelo final
+## Flujo integrado
 
-En la integración, estos elementos forman la cadena entre la trayectoria y el robot:
+En conjunto, la ejecución de cada instante sigue esta secuencia:
 
-1. La trayectoria define la posición y orientación deseadas de la cámara.
-2. La cinemática inversa calcula las juntas requeridas.
-3. La cinemática directa permite validar la posición resultante.
-4. Las juntas se convierten a grados y se envían a RoboDK.
+1. `t` determina la posición deseada y la fase de orientación de la cámara.
+2. La cinemática inversa calcula `q` a partir de la pose objetivo.
+3. `Mover_UR20` convierte `q` a grados y envía el movimiento articular a RoboDK.
+4. `cin_dir` usa el mismo `q` para calcular `(x, y, z)` y contrastarlo con `(xd, yd, zd)`.
+5. El tiempo de simulación también se utiliza para coordinar el movimiento de las naves con la toma.
 
-El flujo completo de simulación, junto con la sincronización de los objetos de la escena, se describe en [Simulación y resultados]({{ '/05-simulacion-resultados/' | relative_url }}).
+El flujo de simulación y los resultados del movimiento sincronizado se describen en [Simulación y resultados]({{ '/05-simulacion-resultados/' | relative_url }}).
