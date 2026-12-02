@@ -44,4 +44,41 @@ En RoboDK asignamos a los objetos los nombres que utiliza el código para identi
 | `star_wars_imperial_ii_star_destroyer2` | Segunda instancia del destructor imperial |
 | `venator_class_star_destroyer` | Nave clase Venator |
 
+### Vista interactiva de los modelos
+
+Los siguientes visores muestran los modelos incorporados a la estación. Puedes arrastrar cada nave para cambiar el ángulo de vista y usar la rueda del ratón para acercar o alejar. El destructor imperial se utilizó en dos instancias dentro de la escena.
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem; margin: 1rem 0 2rem;">
+  <figure style="margin: 0; min-width: 0;">
+    <model-viewer
+      src="{{ '/star_wars_imperial_ii_star_destroyer.glb' | relative_url }}"
+      alt="Modelo 3D de un destructor imperial"
+      camera-controls
+      auto-rotate
+      loading="lazy"
+      shadow-intensity="1"
+      environment-image="neutral"
+      style="width: 100%; height: 22rem; background: #111722; border: 1px solid rgba(215, 225, 239, .16); border-radius: .5rem;">
+      <a href="{{ '/star_wars_imperial_ii_star_destroyer.glb' | relative_url }}">Abrir el modelo 3D del destructor imperial</a>
+    </model-viewer>
+    <figcaption>Destructor imperial · archivo <code>star_wars_imperial_ii_star_destroyer.glb</code>.</figcaption>
+  </figure>
+  <figure style="margin: 0; min-width: 0;">
+    <model-viewer
+      src="{{ '/venator_class_star_destroyer.glb' | relative_url }}"
+      alt="Modelo 3D de una nave clase Venator"
+      camera-controls
+      auto-rotate
+      loading="lazy"
+      shadow-intensity="1"
+      environment-image="neutral"
+      style="width: 100%; height: 22rem; background: #111722; border: 1px solid rgba(215, 225, 239, .16); border-radius: .5rem;">
+      <a href="{{ '/venator_class_star_destroyer.glb' | relative_url }}">Abrir el modelo 3D de la nave Venator</a>
+    </model-viewer>
+    <figcaption>Nave clase Venator · archivo <code>venator_class_star_destroyer.glb</code>.</figcaption>
+  </figure>
+</div>
+
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+
 Con el robot, la cámara y las tres naves incorporados quedó formada la estación virtual para la toma. La animación de los objetos y su sincronización con el movimiento de cámara se explican en [Escena en RoboDK]({{ '/04-escena-robodk/' | relative_url }}); la conexión con el robot se describe en [Configuración del UR20]({{ '/01-configuracion-ur20/' | relative_url }}).
