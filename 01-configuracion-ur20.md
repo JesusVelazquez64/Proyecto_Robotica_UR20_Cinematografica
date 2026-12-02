@@ -10,13 +10,77 @@ nav_order: 2
 
 El proyecto emplea un **UR20** en una estación virtual de RoboDK. MATLAB y Simulink se utilizan para generar las posiciones deseadas, resolver la cinemática inversa y enviar las configuraciones articulares al gemelo digital del robot.
 
-La comunicación probada en clase se realizó mediante los programas:
+La comunicación utiliza la API de RoboDK para MATLAB. MATLAB debe tener disponible esa API y la estación debe contener un robot llamado `UR20`.
 
-- `RoboDK_Joints_UR20.m`
-- `RoboDK_moveRobot_UR20.m`
-- `RoboDK_getRobot_UR20.m`
+### Archivos de conexión MATLAB–RoboDK
 
-`RoboDK_getRobot_UR20` obtiene y conserva la referencia al robot `UR20` conectado en RoboDK. `RoboDK_Joints_UR20` consulta sus articulaciones actuales, y `RoboDK_moveRobot_UR20` envía una configuración de seis articulaciones para ejecutar un movimiento articular.
+`RoboDK_getRobot_UR20` establece la conexión en modo simulación y obtiene la referencia al robot:
+
+```matlab
+function robot_item = RoboDK_getRobot_UR20()
+
+persistent RDK
+persistent robot
+
+if isempty(robot)
+    RDK = Robolink();
+    RDK.setRunMode(1);  %SIMULACION
+%     RDK.setRunMode(6); %REAL
+    robot = RDK.Item('UR20');
+    if robot.Valid() == 0
+        error('No robot selected or available');
+    end
+    fprintf('Robot selected: %s\n', robot.Name());
+end
+
+robot_item = robot;
+```
+
+`RoboDK_Joints_UR20` consulta y devuelve la configuración articular actual:
+
+```matlab
+function q_robot = RoboDK_Joints_UR20()
+
+robot = RoboDK_getRobot_UR20();
+q_robot = robot.Joints();
+```
+
+`RoboDK_moveRobot_UR20` recibe seis articulaciones y envía el movimiento articular a RoboDK:
+
+```matlab
+function RoboDK_moveRobot_UR20(q)
+
+persistent robot
+
+try
+    % Crear conexión solamente una vez
+    if isempty(robot)
+        robot = RoboDK_getRobot_UR20();
+    end
+
+    % Asegurar vector fila de 6 articulaciones
+    q = reshape(double(q),1,6);
+
+    %fprintf('Enviando movimiento a RoboDK...\n');
+    %disp(q);
+
+    % Ejecutar movimiento
+    robot.MoveJ(q);
+
+    %fprintf('Movimiento enviado correctamente.\n');
+
+catch ME
+  %  fprintf('Error de comunicacion con RoboDK:\n');
+   % disp(ME.message);
+
+    % Reiniciar referencia para intentar reconectar
+    robot = [];
+
+    %rethrow(ME);
+end
+
+end
+```
 
 En la estación también se monta una cámara **Intel RealSense D435**, orientada para capturar la mayor parte de los elementos de la escena. Los movimientos se generan en MATLAB/Simulink y se aplican al modelo del UR20 en RoboDK.
 
