@@ -160,9 +160,3 @@ Para el UR20 se desarrollaron tres variantes de cinemática inversa:
 
 Las tres funciones comparten la firma `Inverso(xd, yd, zd, t)`; en Simulink se selecciona una sola para alimentar el movimiento del robot y la validación por cinemática directa. Sus códigos completos y la explicación del flujo están en [Integración MATLAB/Simulink]({{ '/03-integracion-simulink/' | relative_url }}).
 
-### Validación del modelo
-
-- Comparar las posiciones objetivo con las obtenidas por cinemática directa.
-- Registrar el vector articular seleccionado en cada tramo.
-- Verificar continuidad entre configuraciones consecutivas.
-- Comprobar alcance, límites articulares y colisiones en RoboDK.
