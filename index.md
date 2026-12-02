@@ -1,13 +1,13 @@
 ---
 layout: default
-title: Misión UR20
+title: Motion Control UR20–RoboDK
 nav_order: 1
 ---
 
 <section class="mission-hero" aria-labelledby="mission-title">
   <div class="mission-hero__copy">
     <h1 id="mission-title">Sistema de Motion Control Cinematográfico mediante Cinemática Inversa, Planificación de Trayectorias y Sincronización de Escena en UR20</h1>
-    <p class="mission-hero__lead">Proyecto de control de movimiento cinematográfico para un UR20 que integra cinemática inversa, planificación de trayectorias y sincronización de escena en RoboDK.</p>
+    <p class="mission-hero__lead">Entrega final práctica de la asignatura de Robótica, que integra modelado y control de manipuladores —cinemática directa e inversa, control cinemático y planificación de trayectorias— mediante una arquitectura acoplada entre MATLAB/Simulink y RoboDK para comandar un UR20. Orientado a la innovación, el proyecto adapta este robot de seis grados de libertad y 1.750 mm de alcance como cámara robótica, capaz de ejecutar movimientos suaves, precisos y sincronizados en un gemelo digital. La propuesta se inspira en sistemas de motion control cinematográfico como la Dykstraflex, utilizada para filmar Star Wars.</p>
   </div>
 </section>
 
