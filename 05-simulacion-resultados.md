@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Simulación y resultados
-nav_order: 6
+nav_order: 7
 ---
 
 # Simulación y resultados

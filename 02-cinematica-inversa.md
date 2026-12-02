@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Cinemática inversa
-nav_order: 3
+nav_order: 4
 ---
 
 # Cinemática inversa
