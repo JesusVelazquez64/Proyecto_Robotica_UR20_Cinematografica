@@ -12,6 +12,16 @@ GitHub Pages ya está habilitado para este repositorio y publica desde la rama `
 
 El sitio está construido con Jekyll y el tema [Just the Docs](https://just-the-docs.com/). La configuración del sitio está en `_config.yml`; las páginas se escriben en Markdown y los estilos visuales en `assets/css/custom.css`.
 
+## Conexión MATLAB–RoboDK
+
+Los archivos MATLAB de conexión con el robot están en la raíz del repositorio:
+
+- [`RoboDK_getRobot_UR20.m`](./RoboDK_getRobot_UR20.m): conecta con RoboDK y obtiene el elemento `UR20`.
+- [`RoboDK_Joints_UR20.m`](./RoboDK_Joints_UR20.m): devuelve las articulaciones actuales del robot.
+- [`RoboDK_moveRobot_UR20.m`](./RoboDK_moveRobot_UR20.m): envía una configuración de seis articulaciones para ejecutar un movimiento articular.
+
+Para utilizarlos, MATLAB debe tener disponible la API de RoboDK y la estación debe contener un robot llamado `UR20`. La [configuración del UR20](./01-configuracion-ur20.md) describe cómo se integran en el flujo del proyecto.
+
 ## Desarrollo local
 
 El proyecto está preparado para publicarse con GitHub Pages y `jekyll-remote-theme`. Para previsualizarlo localmente, instala las dependencias y ejecuta:

@@ -12,9 +12,11 @@ El proyecto emplea un **UR20** en una estación virtual de RoboDK. MATLAB y Simu
 
 La comunicación probada en clase se realizó mediante los programas:
 
-- `RoboDK_Joints.UR20.m`
+- `RoboDK_Joints_UR20.m`
 - `RoboDK_moveRobot_UR20.m`
 - `RoboDK_getRobot_UR20.m`
+
+`RoboDK_getRobot_UR20` obtiene y conserva la referencia al robot `UR20` conectado en RoboDK. `RoboDK_Joints_UR20` consulta sus articulaciones actuales, y `RoboDK_moveRobot_UR20` envía una configuración de seis articulaciones para ejecutar un movimiento articular.
 
 En la estación también se monta una cámara **Intel RealSense D435**, orientada para capturar la mayor parte de los elementos de la escena. Los movimientos se generan en MATLAB/Simulink y se aplican al modelo del UR20 en RoboDK.
 
