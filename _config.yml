@@ -1,0 +1,32 @@
+title: UR20 · Cinemática cinematográfica
+description: Configuración de trayectorias y cinemática inversa para filmar una escena virtual en RoboDK.
+
+remote_theme: just-the-docs/just-the-docs
+plugins:
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+
+url: "https://jesusvelazquez64.github.io"
+baseurl: "/Proyecto_Robotica_UR20_Cinematografica"
+
+just_the_docs:
+  custom_css:
+    - "assets/css/custom.css"
+  footer_content: "Proyecto de robótica · UR20 y RoboDK"
+
+search_enabled: true
+search:
+  heading_level: 2
+
+aux_links:
+  "Repositorio en GitHub":
+    - "https://github.com/JesusVelazquez64/Proyecto_Robotica_UR20_Cinematografica"
+
+permalink: pretty
+
+exclude:
+  - "README.md"
+  - "Gemfile"
+  - "Gemfile.lock"
+  - "node_modules"
+  - "vendor"

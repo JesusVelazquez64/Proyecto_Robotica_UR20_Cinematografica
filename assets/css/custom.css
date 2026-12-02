@@ -1,0 +1,537 @@
+:root {
+  --space-bg: #080b12;
+  --space-panel: #111722;
+  --space-panel-light: #172131;
+  --space-line: rgba(215, 225, 239, .16);
+  --space-text: #e8edf5;
+  --space-muted: #aab5c5;
+  --space-gold: #f5ca58;
+  --space-gold-bright: #ffe28a;
+  --space-blue: #79c8f2;
+  --link-color: #f5ca58;
+}
+
+html,
+body,
+.main,
+.main-content,
+.main-content-wrap,
+#main-content,
+.page,
+.page-content {
+  background-color: var(--space-bg) !important;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, .36) 50%, transparent 100%),
+    radial-gradient(1px 1px at 77% 31%, rgba(255, 255, 255, .24) 50%, transparent 100%),
+    radial-gradient(1px 1px at 42% 73%, rgba(255, 255, 255, .2) 50%, transparent 100%),
+    linear-gradient(145deg, #0d1420 0%, #080b12 55%, #10131b 100%) !important;
+  background-attachment: fixed !important;
+  color: var(--space-text) !important;
+}
+
+.main h1,
+.main h2,
+.main h3,
+.main h4,
+.main h5,
+.main h6,
+.page-content h1,
+.page-content h2,
+.page-content h3,
+.page-content h4,
+.page-content h5,
+.page-content h6,
+.main strong,
+.page-content strong {
+  color: #fff !important;
+}
+
+.main p,
+.main li,
+.main ol,
+.main ul,
+.page-content p,
+.page-content li {
+  color: var(--space-text) !important;
+}
+
+a,
+a:visited {
+  color: var(--link-color) !important;
+}
+
+a {
+  text-decoration-color: rgba(245, 202, 88, .45) !important;
+}
+
+a:hover {
+  color: var(--space-gold-bright) !important;
+  text-decoration-color: var(--space-gold-bright) !important;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--space-blue);
+  outline-offset: 3px;
+}
+
+.site-header {
+  background-color: #101722 !important;
+}
+
+.site-title,
+.site-nav a {
+  color: #fff !important;
+}
+
+.main-header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--space-line) !important;
+  box-shadow: none !important;
+}
+
+.side-bar,
+.side-bar-container {
+  min-height: 100vh !important;
+  background: linear-gradient(180deg, #111a28 0%, #0b1019 58%, #080b12 100%) !important;
+  background-attachment: fixed !important;
+}
+
+.side-bar .site-title {
+  color: var(--space-gold) !important;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.side-bar .nav-list-link,
+.side-bar .nav-list-link:visited {
+  color: #dce5f1 !important;
+}
+
+.side-bar .nav-list-link:hover {
+  color: var(--space-gold-bright) !important;
+  background: rgba(245, 202, 88, .08) !important;
+}
+
+.side-bar .nav-list-link.active {
+  color: var(--space-gold) !important;
+  font-weight: 700;
+  background: rgba(245, 202, 88, .12) !important;
+}
+
+.side-bar .nav-list-link:focus-visible {
+  outline: 2px solid var(--space-blue) !important;
+  outline-offset: 2px;
+}
+
+.side-bar .site-footer {
+  color: var(--space-muted) !important;
+  background: transparent !important;
+}
+
+.mission-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(16rem, .9fr);
+  align-items: center;
+  gap: 2.5rem;
+  min-height: 25rem;
+  padding: 1.25rem 0 2.5rem;
+  border-bottom: 1px solid var(--space-line);
+  overflow: hidden;
+}
+
+.mission-kicker {
+  margin: 0 0 .7rem;
+  color: var(--space-gold) !important;
+  font-family: "Courier New", monospace;
+  font-size: .73rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+
+.mission-hero h1 {
+  margin: 0;
+  color: #fff !important;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.8rem, 6vw, 4.7rem);
+  font-weight: 400;
+  line-height: .98;
+}
+
+.mission-hero h1 span {
+  color: var(--space-gold) !important;
+}
+
+.mission-hero__lead {
+  max-width: 34rem;
+  margin: 1.2rem 0 1.8rem;
+  color: #d6deea !important;
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.mission-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--space-line);
+}
+
+.mission-meta div {
+  min-width: 9rem;
+}
+
+.mission-meta dt {
+  color: var(--space-blue);
+  font-family: "Courier New", monospace;
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.mission-meta dd {
+  margin: .25rem 0 0;
+  color: #fff;
+  font-size: .9rem;
+}
+
+.mission-visual {
+  position: relative;
+  display: grid;
+  min-height: 20rem;
+  place-items: center;
+  border: 1px solid rgba(121, 200, 242, .24);
+  background:
+    radial-gradient(ellipse at center, rgba(42, 91, 126, .22), transparent 62%),
+    linear-gradient(135deg, rgba(17, 28, 43, .9), rgba(8, 11, 18, .8));
+  overflow: hidden;
+}
+
+.mission-visual::before,
+.mission-visual::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.mission-visual::before {
+  background-image:
+    radial-gradient(1px 1px at 19% 23%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 73% 16%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 82% 72%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 26% 81%, #fff 50%, transparent 100%);
+  opacity: .6;
+}
+
+.mission-visual::after {
+  inset: 13%;
+  border: 1px solid rgba(245, 202, 88, .13);
+  border-radius: 50%;
+  transform: rotate(-24deg) scaleY(.55);
+}
+
+.mission-visual__orbit {
+  position: absolute;
+  border: 1px solid rgba(121, 200, 242, .3);
+  border-radius: 50%;
+  transform: rotate(-24deg) scaleY(.48);
+}
+
+.mission-visual__orbit--outer {
+  width: 76%;
+  height: 76%;
+}
+
+.mission-visual__orbit--inner {
+  width: 48%;
+  height: 48%;
+  border-color: rgba(245, 202, 88, .4);
+  transform: rotate(35deg) scaleY(.65);
+}
+
+.mission-visual__star {
+  position: absolute;
+  z-index: 1;
+  width: .3rem;
+  height: .3rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 1rem .25rem rgba(121, 200, 242, .55);
+}
+
+.mission-visual__star--one { top: 24%; left: 21%; }
+.mission-visual__star--two { top: 34%; right: 17%; }
+.mission-visual__star--three { bottom: 23%; left: 31%; }
+
+.mission-visual__rig {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 8rem;
+  height: 8rem;
+  place-items: center;
+  border: 1px solid rgba(245, 202, 88, .55);
+  border-radius: 50%;
+  background: rgba(8, 11, 18, .78);
+  box-shadow: 0 0 3rem rgba(121, 200, 242, .16);
+}
+
+.mission-visual__arm {
+  position: absolute;
+  width: 3.8rem;
+  height: 1px;
+  background: var(--space-blue);
+  transform: rotate(-38deg) translateX(-1.35rem);
+  transform-origin: right center;
+}
+
+.mission-visual__camera {
+  display: grid;
+  width: 3.2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid var(--space-gold);
+  border-radius: .2rem;
+  background: #121b27;
+  color: var(--space-gold-bright);
+  font-family: "Courier New", monospace;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.mission-visual > p {
+  position: absolute;
+  z-index: 2;
+  right: 1rem;
+  bottom: .65rem;
+  margin: 0;
+  color: var(--space-muted) !important;
+  font-family: "Courier New", monospace;
+  font-size: .68rem;
+  letter-spacing: .12em;
+}
+
+.mission-visual > p span {
+  color: var(--space-gold);
+}
+
+.mission-intro {
+  max-width: 51rem;
+  padding: 2rem 0 1.5rem;
+}
+
+.mission-intro h2,
+.mission-section-heading h2,
+.mission-note h2 {
+  margin: 0 0 .65rem;
+  color: #fff !important;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.mission-intro > p:last-child,
+.mission-note > p:last-child {
+  margin-bottom: 0;
+  color: #cbd5e1 !important;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.mission-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .9rem;
+}
+
+.mission-section-heading .mission-kicker {
+  margin-bottom: .35rem;
+}
+
+.mission-section-heading h2 {
+  margin-bottom: 0;
+}
+
+.mission-section-heading > p {
+  margin: 0 0 .25rem;
+  color: var(--space-muted) !important;
+  font-size: .85rem;
+}
+
+.mission-objectives,
+.mission-chapters,
+.mission-note {
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid var(--space-line);
+}
+
+.mission-objectives ul {
+  padding-left: 1.3rem;
+}
+
+.mission-objectives li {
+  padding: .25rem 0;
+  line-height: 1.55;
+}
+
+.mission-objectives li::marker {
+  color: var(--space-gold);
+}
+
+.mission-chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+}
+
+.mission-chapter {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: .6rem;
+  align-items: start;
+  min-width: 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--space-line);
+  text-decoration: none !important;
+}
+
+.mission-chapter:hover {
+  border-top-color: var(--space-gold);
+}
+
+.mission-chapter__number {
+  padding-top: .15rem;
+  color: var(--space-gold);
+  font-family: "Courier New", monospace;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.mission-chapter__text {
+  display: grid;
+  gap: .3rem;
+}
+
+.mission-chapter__text strong {
+  color: #fff !important;
+  font-size: .98rem;
+}
+
+.mission-chapter:hover .mission-chapter__text strong {
+  color: var(--space-gold-bright) !important;
+}
+
+.mission-chapter__text small {
+  color: var(--space-muted);
+  font-size: .84rem;
+  line-height: 1.45;
+}
+
+.mission-note {
+  margin-bottom: 1rem;
+}
+
+.mission-note h2 {
+  font-size: 1.55rem;
+}
+
+.page-content table,
+.main-content table,
+.main table {
+  border-color: var(--space-line) !important;
+  background-color: var(--space-panel) !important;
+  color: var(--space-text) !important;
+}
+
+.page-content .table-wrapper,
+.main-content .table-wrapper,
+.main .table-wrapper {
+  border: 1px solid var(--space-line);
+  background-color: var(--space-panel) !important;
+  box-shadow: none !important;
+}
+
+.page-content th,
+.page-content td,
+.main-content th,
+.main-content td,
+.main th,
+.main td {
+  border-color: var(--space-line) !important;
+  background-color: var(--space-panel) !important;
+  color: var(--space-text) !important;
+}
+
+.page-content thead th,
+.main-content thead th,
+.main thead th {
+  background-color: var(--space-panel-light) !important;
+  color: var(--space-gold-bright) !important;
+}
+
+.page-content code,
+.main-content code,
+.main code {
+  border-color: rgba(121, 200, 242, .22) !important;
+  background-color: #111b27 !important;
+  color: #a9ddf8 !important;
+}
+
+.page-content pre,
+.main-content pre,
+.main pre,
+.page-content .highlight,
+.main-content .highlight,
+.main .highlight {
+  border: 1px solid var(--space-line);
+  background-color: #0c111a !important;
+  color: var(--space-text) !important;
+}
+
+@media (max-width: 66rem) {
+  .side-bar,
+  .side-bar-container {
+    background: #0e1520 !important;
+  }
+}
+
+@media (max-width: 52rem) {
+  .mission-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-top: .5rem;
+  }
+
+  .mission-visual {
+    min-height: 17rem;
+  }
+
+  .mission-section-heading {
+    display: block;
+  }
+
+  .mission-section-heading > p {
+    margin-top: .45rem;
+  }
+}
+
+@media (max-width: 34rem) {
+  .mission-chapter-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mission-hero h1 {
+    font-size: 2.65rem;
+  }
+
+  .mission-meta {
+    display: grid;
+    gap: .8rem;
+  }
+}
