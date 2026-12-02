@@ -317,6 +317,59 @@ a:focus-visible {
   color: var(--space-text) !important;
 }
 
+.simulink-flow {
+  margin: 1.5rem 0 2rem;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--space-line);
+  border-radius: .6rem;
+  background: rgba(17, 23, 34, .88);
+}
+
+.simulink-flow svg {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+}
+
+.simulink-flow__connectors path {
+  fill: none;
+  stroke: var(--space-blue);
+  stroke-width: 2.5;
+  marker-end: url(#simulink-arrow);
+}
+
+.simulink-flow__nodes rect {
+  fill: var(--space-panel-light);
+  stroke: rgba(121, 200, 242, .55);
+  stroke-width: 1.5;
+}
+
+.simulink-flow__nodes text {
+  fill: var(--space-text);
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.simulink-flow__nodes .simulink-flow__branch-label {
+  fill: var(--space-gold);
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+}
+
+.simulink-flow__signal-labels text {
+  fill: var(--space-gold-bright);
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+}
+
+.simulink-flow figcaption {
+  margin-top: .75rem;
+  color: var(--space-muted);
+  font-size: .88rem;
+}
+
 @media (max-width: 66rem) {
   .side-bar,
   .side-bar-container {

@@ -36,18 +36,14 @@ nav_order: 1
     </a>
     <a class="mission-chapter" href="{{ '/03-integracion-simulink/' | relative_url }}">
       <span class="mission-chapter__number">03</span>
-      <span class="mission-chapter__text"><strong>Integración MATLAB/Simulink</strong><small>Marcos, cinemática directa y envío de juntas</small></span>
+      <span class="mission-chapter__text"><strong>Integración MATLAB/Simulink</strong><small>Trayectoria de cámara, alternativas de cinemática y ejecución</small></span>
     </a>
     <a class="mission-chapter" href="{{ '/02-cinematica-inversa/' | relative_url }}">
       <span class="mission-chapter__number">04</span>
       <span class="mission-chapter__text"><strong>Cinemática inversa</strong><small>Poses objetivo, soluciones y validación</small></span>
     </a>
-    <a class="mission-chapter" href="{{ '/03-trayectorias/' | relative_url }}">
-      <span class="mission-chapter__number">05</span>
-      <span class="mission-chapter__text"><strong>Trayectorias de cámara</strong><small>Planificación y continuidad del recorrido</small></span>
-    </a>
     <a class="mission-chapter" href="{{ '/05-simulacion-resultados/' | relative_url }}">
-      <span class="mission-chapter__number">06</span>
+      <span class="mission-chapter__number">05</span>
       <span class="mission-chapter__text"><strong>Simulación y resultados</strong><small>Captura, evaluación y conclusiones</small></span>
     </a>
   </div>
