@@ -94,6 +94,6 @@ nav_order: 1
 
 <section class="mission-note" aria-labelledby="status-heading">
   <p class="mission-kicker">ESTADO DEL EXPEDIENTE</p>
-  <h2 id="status-heading">Documentación en preparación</h2>
-  <p>Los parámetros del montaje, las poses, los ajustes de trayectoria y las evidencias se incorporarán conforme se validen en RoboDK. Esta página no presupone valores ni resultados de simulación todavía no documentados.</p>
+  <h2 id="status-heading">Arquitectura documentada; validación pendiente</h2>
+  <p>Ya se encuentra incorporada la configuración cinemática, las poses de trayectoria, los métodos inversos y la coreografía de naves descritos en el proyecto. Restan validar en la estación real o virtual el TCP de cámara, los resultados articulares, el encuadre final y el material audiovisual de entrega.</p>
 </section>
