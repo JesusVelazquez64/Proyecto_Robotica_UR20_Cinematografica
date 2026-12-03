@@ -458,14 +458,17 @@ a:focus-visible {
 }
 
 .simulation-videos {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex !important;
+  flex-direction: column !important;
   gap: 1.5rem;
+  width: 100%;
   margin: 1.25rem 0 2rem;
 }
 
 .simulation-video {
+  flex: 0 0 auto;
   min-width: 0;
+  width: 100%;
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--space-line);
@@ -475,7 +478,8 @@ a:focus-visible {
 
 .simulation-video iframe {
   display: block;
-  width: 100%;
+  width: 100% !important;
+  min-width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
   background: #080b12;
