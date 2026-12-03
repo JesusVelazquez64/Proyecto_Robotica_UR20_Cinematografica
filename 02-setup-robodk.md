@@ -109,3 +109,7 @@ La función `Mover_Destructores_Step` realiza la conexión, conserva las poses d
   <img src="{{ '/setup_robodk.png' | relative_url }}" alt="Estación de RoboDK con el UR20 equipado con una cámara Intel RealSense D435 y tres naves" />
   <figcaption>Vista general de la estación y los elementos de la escena en RoboDK.</figcaption>
 </figure>
+
+Puedes descargar y abrir en RoboDK la estación utilizada para esta escena:
+
+[Descargar estación de RoboDK `ultima_toma_final.rdk`]({{ '/ultima_toma_final.rdk' | relative_url }})
