@@ -8,6 +8,11 @@ nav_order: 4
 
 Para construir la escena virtual en RoboDK incorporamos el gemelo digital del UR20, la cámara y los modelos de las naves. Esta estación permitió visualizar el montaje cinematográfico y fue la escena utilizada desde MATLAB/Simulink.
 
+<figure class="setup-robodk-figure">
+  <img src="{{ '/setup_robodk.png' | relative_url }}" alt="Estación de RoboDK con el UR20 equipado con una cámara Intel RealSense D435 y tres naves" />
+  <figcaption>Vista general de la estación y los elementos de la escena en RoboDK.</figcaption>
+</figure>
+
 ## Robot y montaje de la cámara
 
 Utilizamos el modelo de robot [`UR20.robot`]({{ '/UR20.robot' | relative_url }}) incluido en el proyecto y lo agregamos a la estación de RoboDK con el nombre `UR20`, que es el nombre que buscan las funciones de conexión de MATLAB.

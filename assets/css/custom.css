@@ -467,6 +467,26 @@ a:focus-visible {
   font-weight: 600;
 }
 
+.setup-robodk-figure {
+  margin: 1.5rem 0 2rem;
+  overflow: hidden;
+  border: 1px solid var(--space-line);
+  border-radius: .6rem;
+  background: #0c111a;
+}
+
+.setup-robodk-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.setup-robodk-figure figcaption {
+  padding: .7rem .85rem;
+  color: var(--space-muted);
+  font-size: .88rem;
+}
+
 mjx-container {
   color: var(--space-text);
 }
