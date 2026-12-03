@@ -436,6 +436,37 @@ a:focus-visible {
   font-size: .88rem;
 }
 
+.simulation-videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.simulation-video {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--space-line);
+  border-radius: .6rem;
+  background: rgba(17, 23, 34, .88);
+}
+
+.simulation-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #080b12;
+}
+
+.simulation-video figcaption {
+  padding: .7rem .85rem;
+  color: var(--space-text);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
 mjx-container {
   color: var(--space-text);
 }

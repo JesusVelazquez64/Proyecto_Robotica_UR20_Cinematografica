@@ -6,19 +6,24 @@ nav_order: 6
 
 # Simulación y resultados
 
-## Flujo de simulación
+## Tomas de la simulación
 
-El flujo general utilizado en MATLAB/Simulink fue:
+Los siguientes videos muestran las tomas realizadas en RoboDK:
 
-1. Generar `(xd, yd, zd)` desde la función de trayectorias.
-2. Resolver la cinemática inversa para obtener un vector de seis articulaciones.
-3. Convertir las juntas de radianes a grados.
-4. Enviar las juntas a RoboDK mediante `RoboDK_moveRobot_UR20`.
-5. Actualizar las posiciones de las naves desde el tiempo de simulación.
-6. Evaluar la posición obtenida mediante cinemática directa.
-7. Capturar o grabar el movimiento desde la cámara configurada.
-
-Durante las pruebas se realizó el movimiento combinado de cámara y objetos en el gemelo digital. Los nombres de los modelos y las posiciones se encuentran definidos dentro de la función `Mover_Destructores_Step`.
+<div class="simulation-videos">
+	<figure class="simulation-video">
+		<iframe src="https://www.youtube-nocookie.com/embed/TnEcG7qkPK0" title="Toma 1 de la simulación del UR20 en RoboDK" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+		<figcaption>Toma 1</figcaption>
+	</figure>
+	<figure class="simulation-video">
+		<iframe src="https://www.youtube-nocookie.com/embed/mFaTs13msLA" title="Toma 2 de la simulación del UR20 en RoboDK" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+		<figcaption>Toma 2</figcaption>
+	</figure>
+	<figure class="simulation-video">
+		<iframe src="https://www.youtube-nocookie.com/embed/LdATY-L7VP8" title="Toma 3 de la simulación del UR20 en RoboDK" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+		<figcaption>Toma 3</figcaption>
+	</figure>
+</div>
 
 ## Comparación de enfoques inversos
 
@@ -32,34 +37,12 @@ Se evaluaron tres aproximaciones a la cinemática inversa:
 
 La variante con suavizado fue utilizada como comparación y demostración de continuidad; la entrega académica documentó métodos realizados sin IA generativa.
 
-## Pruebas recomendadas
-
-- Comparar las posiciones objetivo con las obtenidas por cinemática directa.
-- Medir cambios máximos por intervalo entre las seis juntas.
-- Registrar la configuración seleccionada en los tiempos `2`, `4`, `8`, `10`, `14` y `18 s`.
-- Comprobar si la cámara mantiene visible la mayor parte de la escena.
-- Revisar si existe colisión al realizar los cambios de orientación.
-- Comparar el movimiento real con el storyboard planeado.
-
-## Ajustes pendientes de validar
-
-- Verificar el desplazamiento `1250 * 16` aplicado al primer destructor.
-- Confirmar el TCP de cámara y la orientación utilizada en la escena.
-- Verificar la continuidad entre el punto B y el punto intermedio.
-- Revisar el comportamiento después de `t = 18 s` en la función principal.
-- Incorporar resultados numéricos de cada solución articular.
-
 ## Conclusiones
 
-El proyecto integra cinemática directa, cinemática inversa, planificación quintica y control de posiciones en RoboDK dentro de una aplicación inspirada en tomas espaciales de cine. La contribución principal es el control sincronizado de una trayectoria de cámara y el movimiento de los elementos de la escena.
+El proyecto reúne el gemelo digital del UR20, una cámara Intel RealSense D435 y tres naves en una estación de RoboDK, y conecta esa escena con MATLAB/Simulink. La conexión y el envío de posiciones articulares al robot se probaron correctamente; los videos de esta sección documentan las tomas obtenidas en la simulación.
 
-Las conclusiones finales deben incorporar las métricas obtenidas durante la ejecución real: error cartesiano, continuidad articular, alcance, colisiones y calidad del encuadre.
+La cámara sigue una trayectoria cartesiana definida por cuatro puntos, con pausas y tramos interpolados con polinomios de quinto grado. La orientación se asigna según la fase temporal de la toma. En paralelo, el mismo tiempo coordina el desplazamiento secuencial de los dos destructores imperiales y la nave Venator. Así, la escena combina el movimiento del punto de vista con la coreografía de los objetos, en vez de animar cada elemento de forma independiente.
 
-## Material de entrega
+También se documentaron tres alternativas para la cinemática inversa: selección entre candidatos geométricos, selección por condiciones temporales y suavizado de orientación. Estas variantes permiten comparar continuidad articular y transiciones de orientación dentro del mismo planteamiento. La variante con suavizado se presenta como comparación exploratoria, mientras que las otras describen las estrategias geométricas implementadas.
 
-- [ ] Video o secuencia final de la simulación.
-- [ ] Capturas del UR20 y de la estación de RoboDK.
-- [ ] Capturas de los puntos principales de la trayectoria.
-- [ ] Archivo o enlace a la estación de RoboDK.
-- [ ] Modelo de Simulink y funciones MATLAB utilizadas.
-- [ ] Registro de resultados y configuraciones articulares.
+Los resultados muestran la integración funcional del robot, la cámara y los elementos de la escena en una simulación cinematográfica. La documentación disponible no incluye mediciones numéricas de error cartesiano ni de variación articular; por ello, las conclusiones se limitan a la ejecución y coordinación visual observables en las tomas.
