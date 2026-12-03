@@ -12,16 +12,16 @@ Los siguientes videos muestran las tomas realizadas en RoboDK:
 
 <div class="simulation-videos">
 	<figure class="simulation-video">
-		<iframe src="https://www.youtube-nocookie.com/embed/TnEcG7qkPK0" title="Toma 1 de la simulación del UR20 en RoboDK" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-		<figcaption>Toma 1</figcaption>
+		<iframe src="https://www.youtube-nocookie.com/embed/TnEcG7qkPK0" title="Inversa geométrica con candidatos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+		<figcaption>Inversa geométrica con candidatos</figcaption>
 	</figure>
 	<figure class="simulation-video">
-		<iframe src="https://www.youtube-nocookie.com/embed/mFaTs13msLA" title="Toma 2 de la simulación del UR20 en RoboDK" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-		<figcaption>Toma 2</figcaption>
+		<iframe src="https://www.youtube-nocookie.com/embed/mFaTs13msLA" title="Inversa geométrica con condicionales if" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+		<figcaption>Inversa geométrica con condicionales (`if`)</figcaption>
 	</figure>
 	<figure class="simulation-video">
-		<iframe src="https://www.youtube-nocookie.com/embed/LdATY-L7VP8" title="Toma 3 de la simulación del UR20 en RoboDK" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-		<figcaption>Toma 3</figcaption>
+		<iframe src="https://www.youtube-nocookie.com/embed/LdATY-L7VP8" title="Cinemática inversa con suavizado" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+		<figcaption>Cinemática inversa con suavizado</figcaption>
 	</figure>
 </div>
 
