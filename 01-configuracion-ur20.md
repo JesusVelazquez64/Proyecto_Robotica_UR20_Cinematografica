@@ -71,6 +71,12 @@ end
 end
 ```
 
+## Prueba de control cinemático para un punto
+
+El modelo `Cntr_Cin_UR20_RoboDk.slx` incluye el control cinemático de posición del UR20 para probar el seguimiento de un punto. Se puede abrir en Simulink desde el siguiente enlace:
+
+[Descargar modelo Simulink de control cinemático del UR20]({{ '/Cntr_Cin_UR20_RoboDk.slx' | relative_url }})
+
 ## Comprobaciones
 
 - [x] La conexión entre MATLAB y RoboDK se estableció correctamente.
