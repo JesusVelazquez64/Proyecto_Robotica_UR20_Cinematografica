@@ -89,11 +89,11 @@ El modelo se entiende mejor como un flujo de señales: el tiempo `t` alimenta la
 
 La rama superior convierte la trayectoria cartesiana en juntas y las envía al gemelo digital, mientras calcula en paralelo la posición directa para contrastarla con el objetivo. La rama inferior usa `t` para actualizar la coreografía de la escena. La conexión MATLAB–RoboDK utilizada por el robot se describe en [Configuración del UR20]({{ '/01-configuracion-ur20/' | relative_url }}).
 
-### Modelo de cinemática inversa del UR3
+### Modelo del proyecto para cinemática inversa del UR20
 
-Como referencia complementaria de Simulink, está disponible el modelo `Cntr_Cin_UR3_RoboDk2_Inversa_labuena.slx`, que contiene las variantes de cinemática inversa geométrica y la planificación de trayectorias del UR3:
+El modelo principal del proyecto está guardado como `Cntr_Cin_UR3_RoboDk2_Inversa_labuena.slx`. Aunque el nombre conserva la referencia a UR3, el modelo resuelve la cinemática inversa para el UR20 e incluye variantes de cinemática inversa geométrica y planificación de trayectorias:
 
-[Descargar modelo Simulink de cinemática inversa del UR3]({{ '/Cntr_Cin_UR3_RoboDk2_Inversa_labuena.slx' | relative_url }})
+[Descargar modelo Simulink del proyecto UR20]({{ '/Cntr_Cin_UR3_RoboDk2_Inversa_labuena.slx' | relative_url }})
 
 ## Trayectoria de cámara y alternativas de cinemática inversa
 
