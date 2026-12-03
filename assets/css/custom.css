@@ -398,15 +398,15 @@ a:focus-visible {
 }
 
 :is(.page-content, .main-content, .main) pre {
-  border: 1px solid color-mix(in srgb, var(--saber) 48%, transparent);
-  border-left: 3px solid var(--saber);
+  border: 1px solid color-mix(in srgb, var(--saber) 24%, transparent);
+  border-left: 2px solid color-mix(in srgb, var(--saber) 62%, transparent);
   background: linear-gradient(
     110deg,
     color-mix(in srgb, var(--saber) 10%, #0c111a),
     #0c111a 58%
   ) !important;
   color: var(--code-ink) !important;
-  box-shadow: 0 0 22px var(--saber-glow);
+  box-shadow: none;
 }
 
 :is(.page-content, .main-content, .main) .highlight:not(pre) {
