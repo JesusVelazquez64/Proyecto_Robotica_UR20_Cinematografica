@@ -3,6 +3,7 @@
 :root {
   --saber: #70c8ff;
   --saber-glow: rgba(112, 200, 255, .14);
+  --code-ink: color-mix(in srgb, var(--saber) 48%, #f3f5fa);
   --space-bg: #080b12;
   --space-panel: #111722;
   --space-panel-light: #172131;
@@ -379,18 +380,22 @@ a:focus-visible {
     color-mix(in srgb, var(--saber) 10%, #0c111a),
     #0c111a 58%
   ) !important;
-  color: var(--space-text) !important;
+  color: var(--code-ink) !important;
   box-shadow: 0 0 22px var(--saber-glow);
 }
 
 :is(.page-content, .main-content, .main) .highlight:not(pre) {
   border: 0;
   background: transparent !important;
-  color: var(--space-text) !important;
+  color: var(--code-ink) !important;
 }
 
 :is(.page-content, .main-content, .main) .highlight pre {
   margin: 0;
+}
+
+:is(.page-content, .main-content, .main) .highlight code span {
+  color: var(--code-ink) !important;
 }
 
 :is(.page-content, .main-content, .main) .highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .o, .ow) {
