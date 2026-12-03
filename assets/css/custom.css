@@ -365,23 +365,58 @@ a:focus-visible {
   color: var(--saber) !important;
 }
 
-.page-content code,
-.main-content code,
-.main code {
-  border-color: rgba(121, 200, 242, .22) !important;
-  background-color: #111b27 !important;
-  color: #a9ddf8 !important;
+:is(.page-content, .main-content, .main) :not(pre) > code {
+  border-color: color-mix(in srgb, var(--saber) 30%, transparent) !important;
+  background-color: color-mix(in srgb, var(--saber) 11%, #111722) !important;
+  color: color-mix(in srgb, var(--saber) 76%, #ffffff) !important;
 }
 
-.page-content pre,
-.main-content pre,
-.main pre,
-.page-content .highlight,
-.main-content .highlight,
-.main .highlight {
-  border: 1px solid var(--space-line);
-  background-color: #0c111a !important;
+:is(.page-content, .main-content, .main) pre {
+  border: 1px solid color-mix(in srgb, var(--saber) 48%, transparent);
+  border-left: 3px solid var(--saber);
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--saber) 10%, #0c111a),
+    #0c111a 58%
+  ) !important;
   color: var(--space-text) !important;
+  box-shadow: 0 0 22px var(--saber-glow);
+}
+
+:is(.page-content, .main-content, .main) .highlight:not(pre) {
+  border: 0;
+  background: transparent !important;
+  color: var(--space-text) !important;
+}
+
+:is(.page-content, .main-content, .main) .highlight pre {
+  margin: 0;
+}
+
+:is(.page-content, .main-content, .main) .highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .o, .ow) {
+  color: var(--saber) !important;
+  font-weight: 700;
+}
+
+:is(.page-content, .main-content, .main) .highlight :is(.s, .sa, .sb, .sc, .dl, .sd, .s1, .s2, .se, .sh, .si, .sx, .sr, .ss) {
+  color: color-mix(in srgb, var(--saber) 78%, #ffffff) !important;
+}
+
+:is(.page-content, .main-content, .main) .highlight :is(.m, .mb, .mf, .mh, .mi, .mo) {
+  color: color-mix(in srgb, var(--saber) 68%, #ffffff) !important;
+}
+
+:is(.page-content, .main-content, .main) .highlight :is(.na, .nb, .nc, .nf, .nn, .nv) {
+  color: color-mix(in srgb, var(--saber) 62%, #e8edf5) !important;
+}
+
+:is(.page-content, .main-content, .main) .highlight :is(.c, .c1, .cm, .cp, .cs) {
+  color: color-mix(in srgb, var(--saber) 38%, #aab5c5) !important;
+  font-style: italic;
+}
+
+:is(.page-content, .main-content, .main) .highlight .err {
+  color: #ff8c91 !important;
 }
 
 .simulink-flow {
