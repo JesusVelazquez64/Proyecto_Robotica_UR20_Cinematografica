@@ -26,13 +26,13 @@ nav_order: 1
     <p>Secciones del proyecto</p>
   </div>
   <div class="mission-chapter-grid">
-    <a class="mission-chapter" href="{{ '/01-configuracion-ur20/' | relative_url }}">
-      <span class="mission-chapter__number">01</span>
-      <span class="mission-chapter__text"><strong>Configuración del UR20</strong><small>Parámetros cinemáticos y conexión MATLAB–RoboDK</small></span>
-    </a>
     <a class="mission-chapter" href="{{ '/02-cinematica-inversa/' | relative_url }}">
-      <span class="mission-chapter__number">03</span>
+      <span class="mission-chapter__number">01</span>
       <span class="mission-chapter__text"><strong>Marco teórico</strong><small>Robótica, transformaciones, D-H, cinemática y trayectorias</small></span>
+    </a>
+    <a class="mission-chapter" href="{{ '/01-configuracion-ur20/' | relative_url }}">
+      <span class="mission-chapter__number">02</span>
+      <span class="mission-chapter__text"><strong>Configuración del UR20</strong><small>Parámetros cinemáticos y conexión MATLAB–RoboDK</small></span>
     </a>
     <a class="mission-chapter" href="{{ '/02-setup-robodk/' | relative_url }}">
       <span class="mission-chapter__number">04</span>

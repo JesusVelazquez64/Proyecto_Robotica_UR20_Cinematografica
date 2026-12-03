@@ -319,11 +319,14 @@ a:focus-visible {
 
 .simulink-flow {
   margin: 1.5rem 0 2rem;
-  padding: 1rem;
+  padding: .8rem;
   overflow-x: auto;
-  border: 1px solid var(--space-line);
-  border-radius: .6rem;
-  background: rgba(17, 23, 34, .88);
+  border: 1px solid rgba(121, 200, 242, .24);
+  border-radius: .75rem;
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(121, 200, 242, .09), transparent 46%),
+    linear-gradient(145deg, rgba(17, 23, 34, .96), rgba(8, 12, 19, .98));
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .2);
 }
 
 .simulink-flow svg {
@@ -331,37 +334,100 @@ a:focus-visible {
   width: 100%;
   min-width: 760px;
   height: auto;
+  overflow: visible;
+}
+
+.simulink-flow__backdrop {
+  fill: #0c131d;
+  stroke: rgba(215, 225, 239, .08);
+  stroke-width: 1;
+}
+
+.simulink-flow__grid {
+  fill: url(#simulink-grid);
+  stroke: none;
+  opacity: .48;
 }
 
 .simulink-flow__connectors path {
   fill: none;
-  stroke: var(--space-blue);
-  stroke-width: 2.5;
+  stroke: #7fcdf2;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   marker-end: url(#simulink-arrow);
+}
+
+.simulink-flow__arrow path {
+  fill: #7fcdf2;
+}
+
+.simulink-flow__connectors--parallel path {
+  stroke: #f5ca58;
+  stroke-dasharray: 7 6;
+}
+
+.simulink-flow__arrow--parallel path {
+  fill: #f5ca58;
 }
 
 .simulink-flow__nodes rect {
   fill: var(--space-panel-light);
   stroke: rgba(121, 200, 242, .55);
-  stroke-width: 1.5;
+  stroke-width: 1.6;
+  filter: url(#simulink-shadow);
+}
+
+.simulink-flow__nodes .simulink-flow__node--time {
+  fill: #302718;
+  stroke: #f5ca58;
+}
+
+.simulink-flow__nodes .simulink-flow__node--planning {
+  fill: #152b3a;
+  stroke: #79c8f2;
+}
+
+.simulink-flow__nodes .simulink-flow__node--compute {
+  fill: #15302f;
+  stroke: #71d5bd;
+}
+
+.simulink-flow__nodes .simulink-flow__node--execute,
+.simulink-flow__nodes .simulink-flow__node--robot {
+  fill: #302718;
+  stroke: #f5ca58;
+}
+
+.simulink-flow__nodes .simulink-flow__node--validation {
+  fill: #1c2d27;
+  stroke: #9bd69e;
+}
+
+.simulink-flow__nodes .simulink-flow__node--parallel {
+  fill: #292619;
+  stroke: rgba(245, 202, 88, .75);
 }
 
 .simulink-flow__nodes text {
   fill: var(--space-text);
   font-family: inherit;
   font-size: 15px;
+  font-weight: 600;
 }
 
 .simulink-flow__nodes .simulink-flow__branch-label {
   fill: var(--space-gold);
   font-family: "Courier New", monospace;
   font-size: 13px;
+  font-weight: 700;
 }
 
 .simulink-flow__signal-labels text {
   fill: var(--space-gold-bright);
   font-family: "Courier New", monospace;
   font-size: 12px;
+  font-weight: 700;
 }
 
 .simulink-flow figcaption {

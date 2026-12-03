@@ -17,10 +17,21 @@ El modelo se entiende mejor como un flujo de señales: el tiempo `t` alimenta la
     <title id="simulink-flow-title">Flujo de integración entre Simulink y RoboDK</title>
     <desc id="simulink-flow-description">El tiempo alimenta la trayectoria y la cinemática inversa. El vector q se divide entre el movimiento del UR20 y la cinemática directa. En paralelo, el tiempo controla el movimiento de las naves en RoboDK.</desc>
     <defs>
-      <marker id="simulink-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+            <marker id="simulink-arrow" class="simulink-flow__arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
         <path d="M0,0 L10,4 L0,8 Z" />
       </marker>
+            <marker id="simulink-arrow-parallel" class="simulink-flow__arrow--parallel" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+                <path d="M0,0 L10,4 L0,8 Z" />
+            </marker>
+            <pattern id="simulink-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                <path d="M28 0H0V28" fill="none" />
+            </pattern>
+            <filter id="simulink-shadow" x="-20%" y="-20%" width="140%" height="150%">
+                <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity=".28" />
+            </filter>
     </defs>
+        <rect class="simulink-flow__backdrop" x="0" y="0" width="1120" height="480" rx="16" />
+        <rect class="simulink-flow__grid" x="0" y="0" width="1120" height="480" rx="16" />
     <g class="simulink-flow__connectors">
       <path d="M130 112 H170" />
       <path d="M330 112 H370" />
@@ -29,41 +40,43 @@ El modelo se entiende mejor como un flujo de señales: el tiempo `t` alimenta la
       <path d="M610 112 V190 H660" />
       <path d="M825 75 H875" />
       <path d="M825 190 H875" />
-      <path d="M80 150 V350 H170" />
-      <path d="M330 390 H370" />
-      <path d="M560 390 H600" />
+        </g>
+        <g class="simulink-flow__connectors simulink-flow__connectors--parallel">
+            <path marker-end="url(#simulink-arrow-parallel)" d="M80 150 V350 H170" />
+            <path marker-end="url(#simulink-arrow-parallel)" d="M330 390 H370" />
+            <path marker-end="url(#simulink-arrow-parallel)" d="M560 390 H600" />
     </g>
     <g class="simulink-flow__nodes">
-      <rect x="20" y="78" width="110" height="68" rx="12" />
+            <rect class="simulink-flow__node--time" x="20" y="78" width="110" height="68" rx="12" />
       <text x="75" y="108" text-anchor="middle"><tspan x="75">Tiempo</tspan><tspan x="75" dy="21">t</tspan></text>
 
-      <rect x="170" y="70" width="160" height="84" rx="12" />
+    <rect class="simulink-flow__node--planning" x="170" y="70" width="160" height="84" rx="12" />
       <text x="250" y="103" text-anchor="middle"><tspan x="250">Trayectorias</tspan><tspan x="250" dy="22">xd, yd, zd</tspan></text>
 
-      <rect x="370" y="70" width="190" height="84" rx="12" />
+    <rect class="simulink-flow__node--compute" x="370" y="70" width="190" height="84" rx="12" />
       <text x="465" y="102" text-anchor="middle"><tspan x="465">Cinemática inversa</tspan><tspan x="465" dy="22">orientación + posición</tspan></text>
 
-      <rect x="660" y="42" width="165" height="66" rx="12" />
+    <rect class="simulink-flow__node--execute" x="660" y="42" width="165" height="66" rx="12" />
       <text x="742" y="70" text-anchor="middle"><tspan x="742">Mover_UR20</tspan><tspan x="742" dy="20">q → grados</tspan></text>
 
-      <rect x="875" y="42" width="205" height="66" rx="12" />
+    <rect class="simulink-flow__node--robot" x="875" y="42" width="205" height="66" rx="12" />
       <text x="977" y="70" text-anchor="middle"><tspan x="977">RoboDK</tspan><tspan x="977" dy="20">gemelo UR20</tspan></text>
 
-      <rect x="660" y="157" width="165" height="66" rx="12" />
+    <rect class="simulink-flow__node--compute" x="660" y="157" width="165" height="66" rx="12" />
       <text x="742" y="185" text-anchor="middle"><tspan x="742">cin_dir</tspan><tspan x="742" dy="20">q → x, y, z</tspan></text>
 
-      <rect x="875" y="157" width="205" height="66" rx="12" />
+    <rect class="simulink-flow__node--validation" x="875" y="157" width="205" height="66" rx="12" />
       <text x="977" y="185" text-anchor="middle"><tspan x="977">Validación</tspan><tspan x="977" dy="20">(x, y, z) vs. objetivo</tspan></text>
 
       <text class="simulink-flow__branch-label" x="20" y="322">Rama paralela sincronizada con t</text>
 
-      <rect x="170" y="350" width="160" height="80" rx="12" />
+    <rect class="simulink-flow__node--parallel" x="170" y="350" width="160" height="80" rx="12" />
       <text x="250" y="380" text-anchor="middle"><tspan x="250">Mover_Destructores</tspan><tspan x="250" dy="22">Simulink</tspan></text>
 
-      <rect x="370" y="350" width="190" height="80" rx="12" />
+    <rect class="simulink-flow__node--parallel" x="370" y="350" width="190" height="80" rx="12" />
       <text x="465" y="380" text-anchor="middle"><tspan x="465">Mover_Destructores</tspan><tspan x="465" dy="22">Step(t)</tspan></text>
 
-      <rect x="600" y="350" width="205" height="80" rx="12" />
+    <rect class="simulink-flow__node--parallel" x="600" y="350" width="205" height="80" rx="12" />
       <text x="702" y="380" text-anchor="middle"><tspan x="702">RoboDK</tspan><tspan x="702" dy="22">tres naves de la escena</tspan></text>
     </g>
     <g class="simulink-flow__signal-labels">

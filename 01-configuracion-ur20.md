@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Configuración del UR20
-nav_order: 2
+nav_order: 3
 ---
 
 # Configuración del UR20
