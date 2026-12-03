@@ -6,22 +6,22 @@ nav_order: 6
 
 # Simulación y resultados
 
-## Tomas de la simulación
+## Resultados por método
 
-Los siguientes videos muestran las tomas realizadas en RoboDK:
+Cada video corresponde a una variante de la cinemática inversa:
 
 <div class="simulation-videos">
 	<figure class="simulation-video">
-		<iframe src="https://www.youtube-nocookie.com/embed/TnEcG7qkPK0" title="Inversa geométrica con candidatos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-		<figcaption>Inversa geométrica con candidatos</figcaption>
+		<iframe src="https://www.youtube-nocookie.com/embed/TnEcG7qkPK0" title="Cinemática inversa geométrica con candidatos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+		<figcaption>Cinemática inversa geométrica con candidatos</figcaption>
 	</figure>
 	<figure class="simulation-video">
-		<iframe src="https://www.youtube-nocookie.com/embed/mFaTs13msLA" title="Inversa geométrica con condicionales if" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-		<figcaption>Inversa geométrica con condicionales (`if`)</figcaption>
+		<iframe src="https://www.youtube-nocookie.com/embed/mFaTs13msLA" title="Cinemática inversa geométrica con condicionales if" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+		<figcaption>Cinemática inversa geométrica con condicionales (`if`)</figcaption>
 	</figure>
 	<figure class="simulation-video">
 		<iframe src="https://www.youtube-nocookie.com/embed/LdATY-L7VP8" title="Cinemática inversa con suavizado" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-		<figcaption>Cinemática inversa con suavizado</figcaption>
+		<figcaption>Cinemática inversa suavizada</figcaption>
 	</figure>
 </div>
 

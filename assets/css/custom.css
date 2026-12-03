@@ -459,8 +459,8 @@ a:focus-visible {
 
 .simulation-videos {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
   margin: 1.25rem 0 2rem;
 }
 
@@ -486,12 +486,6 @@ a:focus-visible {
   color: var(--space-text);
   font-size: .9rem;
   font-weight: 600;
-}
-
-@media (max-width: 56rem) {
-  .simulation-videos {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 .setup-robodk-figure {
