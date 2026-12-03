@@ -1,4 +1,18 @@
-<link rel="stylesheet" href="{{ '/assets/css/custom.css?v=2' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/custom.css?v=3' | relative_url }}">
+
+<script>
+  (() => {
+    const saberBySection = {
+      '01-configuracion-ur20': 'red',
+      '02-cinematica-inversa': 'green',
+      '02-setup-robodk': 'purple',
+      '03-integracion-simulink': 'yellow',
+      '05-simulacion-resultados': 'white'
+    };
+    const pageName = window.location.pathname.replace(/\/+$/, '').split('/').pop();
+    document.documentElement.dataset.saber = saberBySection[pageName] || 'blue';
+  })();
+</script>
 
 <script>
   window.MathJax = {
