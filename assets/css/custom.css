@@ -398,8 +398,7 @@ a:focus-visible {
 }
 
 :is(.page-content, .main-content, .main) pre {
-  border: 1px solid color-mix(in srgb, var(--saber) 24%, transparent);
-  border-left: 2px solid color-mix(in srgb, var(--saber) 62%, transparent);
+  border: 1px solid color-mix(in srgb, var(--saber) 16%, transparent);
   background: linear-gradient(
     110deg,
     color-mix(in srgb, var(--saber) 10%, #0c111a),
