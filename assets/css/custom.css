@@ -436,6 +436,27 @@ a:focus-visible {
   font-size: .88rem;
 }
 
+.simulink-model-figure {
+  margin: 1.25rem 0 1.75rem;
+  overflow: hidden;
+  border: 1px solid var(--space-line);
+  border-radius: .6rem;
+  background: #fff;
+}
+
+.simulink-model-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.simulink-model-figure figcaption {
+  padding: .7rem .85rem;
+  background: var(--space-panel);
+  color: var(--space-muted);
+  font-size: .88rem;
+}
+
 .simulation-videos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
