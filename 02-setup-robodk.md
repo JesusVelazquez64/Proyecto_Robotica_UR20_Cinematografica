@@ -8,11 +8,6 @@ nav_order: 4
 
 Para construir la escena virtual en RoboDK incorporamos el gemelo digital del UR20, la cámara y los modelos de las naves. Esta estación permitió visualizar el montaje cinematográfico y fue la escena utilizada desde MATLAB/Simulink.
 
-<figure class="setup-robodk-figure">
-  <img src="{{ '/setup_robodk.png' | relative_url }}" alt="Estación de RoboDK con el UR20 equipado con una cámara Intel RealSense D435 y tres naves" />
-  <figcaption>Vista general de la estación y los elementos de la escena en RoboDK.</figcaption>
-</figure>
-
 ## Robot y montaje de la cámara
 
 Utilizamos el modelo de robot [`UR20.robot`]({{ '/UR20.robot' | relative_url }}) incluido en el proyecto y lo agregamos a la estación de RoboDK con el nombre `UR20`, que es el nombre que buscan las funciones de conexión de MATLAB.
@@ -109,3 +104,8 @@ obj.setPoseAbs(transl(0, u * desplazamiento, 0) * poseOriginal);
 Al usar la pose original como referencia, el desplazamiento depende del tiempo actual y no se acumula entre llamadas. Los desplazamientos están definidos en milímetros; el valor `1250 * 16` del primer destructor equivale a `20000 mm` y conviene contrastarlo con la escala prevista para la estación.
 
 La función `Mover_Destructores_Step` realiza la conexión, conserva las poses de referencia y actualiza cada objeto. El bloque adaptador que la llama desde Simulink y el código completo están descritos en [Integración MATLAB/Simulink]({{ '/03-integracion-simulink/' | relative_url }}). La conexión del robot con MATLAB se explica en [Configuración del UR20]({{ '/01-configuracion-ur20/' | relative_url }}).
+
+<figure class="setup-robodk-figure">
+  <img src="{{ '/setup_robodk.png' | relative_url }}" alt="Estación de RoboDK con el UR20 equipado con una cámara Intel RealSense D435 y tres naves" />
+  <figcaption>Vista general de la estación y los elementos de la escena en RoboDK.</figcaption>
+</figure>

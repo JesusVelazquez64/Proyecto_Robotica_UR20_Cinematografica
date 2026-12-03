@@ -12,11 +12,6 @@ Para integrar el UR20 con RoboDK partimos de una plantilla de Simulink proporcio
 
 El modelo se entiende mejor como un flujo de señales: el tiempo `t` alimenta la trayectoria y la cinemática inversa; el vector articular `q` se divide entre el movimiento del robot y la validación cartesiana. En paralelo, ese mismo tiempo sincroniza el movimiento de las naves.
 
-<figure class="simulink-model-figure">
-    <img src="{{ '/simulink_proyecto_robotica.png' | relative_url }}" alt="Modelo de Simulink con planificación de trayectorias, tres alternativas de cinemática inversa, movimiento del UR20 y cálculo de cinemática directa" />
-    <figcaption>Modelo de Simulink utilizado para la integración con RoboDK.</figcaption>
-</figure>
-
 <figure class="simulink-flow">
   <svg viewBox="0 0 1120 510" role="img" aria-labelledby="simulink-flow-title simulink-flow-description">
     <title id="simulink-flow-title">Flujo de integración entre Simulink y RoboDK</title>
@@ -942,3 +937,8 @@ En conjunto, la ejecución de cada instante sigue esta secuencia:
 5. Un bloque separado pasa `t` a `Mover_Destructores_Simulink`, que actualiza las poses de las naves en RoboDK.
 
 La composición y la coreografía de la estación se describen en [Setup de RoboDK]({{ '/02-setup-robodk/' | relative_url }}). El flujo general de simulación y sus resultados se presentan en [Simulación y resultados]({{ '/05-simulacion-resultados/' | relative_url }}).
+
+<figure class="simulink-model-figure">
+    <img src="{{ '/simulink_proyecto_robotica.png' | relative_url }}" alt="Modelo de Simulink con planificación de trayectorias, tres alternativas de cinemática inversa, movimiento del UR20 y cálculo de cinemática directa" />
+    <figcaption>Modelo de Simulink utilizado para la integración con RoboDK.</figcaption>
+</figure>
