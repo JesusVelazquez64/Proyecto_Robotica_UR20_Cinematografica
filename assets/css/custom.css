@@ -136,6 +136,13 @@ a:focus-visible {
   background-color: #101722 !important;
 }
 
+.side-bar .site-header {
+  height: auto;
+  min-height: 0;
+  padding-block: .9rem;
+  flex: 0 0 auto;
+}
+
 .site-title,
 .site-nav a {
   color: #fff !important;
@@ -167,6 +174,24 @@ a:focus-visible {
   line-height: 1.35;
   white-space: normal !important;
   overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.search-input-wrap {
+  background-color: var(--space-panel) !important;
+  border: 1px solid var(--space-line) !important;
+}
+
+.search-input,
+.search-input:focus {
+  background-color: var(--space-panel) !important;
+  color: var(--space-text) !important;
+  caret-color: var(--saber);
+}
+
+.search-input::placeholder {
+  color: var(--space-muted) !important;
+  opacity: 1;
 }
 
 .side-bar .nav-list-link,
