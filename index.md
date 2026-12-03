@@ -15,6 +15,10 @@ nav_order: 1
   <p>El presente proyecto corresponde a la entrega final práctica de la asignatura de Robótica y tiene como propósito integrar los fundamentos del modelado y control de manipuladores —cinemática directa, cinemática inversa, control cinemático y planificación de trayectorias— dentro de una arquitectura acoplada entre <strong>MATLAB/Simulink</strong> y <strong>RoboDK</strong> para comandar un robot de la familia Universal Robots.</p>
   <p>Para este desarrollo se asignó el manipulador <strong>UR20</strong>, orientando su aplicación hacia el área de <strong>innovación</strong>. Gracias a sus seis grados de libertad y a su amplio espacio de trabajo ($1750\text{ mm}$ de alcance), esta plataforma ofrece la libertad espacial necesaria para explorar aplicaciones fuera de las tareas industriales convencionales de manufactura o ensamblaje.</p>
   <p>La propuesta se inspira en la historia de los efectos visuales en el cine, particularmente en el desarrollo de los sistemas de control de movimiento (<em>motion control</em>) creados para la filmación de <em>Star Wars</em>, como la cámara <strong>Dykstraflex</strong>. Tomando como referencia la capacidad de estos equipos para ejecutar desplazamientos espaciales precisos y repetibles alrededor de modelos a escala, el proyecto adapta el UR20 como un sistema de cámara robótica capaz de ejecutar trayectorias suaves y sincronizadas que emulan una toma cinematográfica dentro del gemelo digital.</p>
+  <figure class="simulation-video">
+    <iframe src="https://www.youtube-nocookie.com/embed/CdgKzgcjzoY" title="Motion Control UR20–RoboDK: presentación del proyecto" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <figcaption>Presentación de Motion Control UR20–RoboDK.</figcaption>
+  </figure>
 </section>
 
 <section class="mission-chapters" aria-labelledby="chapters-heading">
