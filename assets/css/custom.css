@@ -290,23 +290,47 @@ a:focus-visible {
 }
 
 .mission-chapter {
+  --chapter-saber: var(--saber);
+  --chapter-glow: color-mix(in srgb, var(--chapter-saber) 13%, transparent);
   display: grid;
   grid-template-columns: 2.4rem minmax(0, 1fr);
   gap: .6rem;
   align-items: start;
   min-width: 0;
   padding: 1rem 0;
-  border-top: 1px solid var(--space-line);
+  border-top: 1px solid color-mix(in srgb, var(--chapter-saber) 35%, transparent);
   text-decoration: none !important;
 }
 
-.mission-chapter:hover {
-  border-top-color: var(--saber);
+.mission-chapter--green {
+  --chapter-saber: #61e6a4;
+}
+
+.mission-chapter--red {
+  --chapter-saber: #ff6268;
+}
+
+.mission-chapter--purple {
+  --chapter-saber: #c3a0ff;
+}
+
+.mission-chapter--yellow {
+  --chapter-saber: #ffd166;
+}
+
+.mission-chapter--white {
+  --chapter-saber: #edf2fa;
+}
+
+.mission-chapter:hover,
+.mission-chapter:focus-visible {
+  border-top-color: var(--chapter-saber);
+  background: linear-gradient(90deg, var(--chapter-glow), transparent 78%);
 }
 
 .mission-chapter__number {
   padding-top: .15rem;
-  color: var(--saber);
+  color: var(--chapter-saber);
   font-family: "Courier New", monospace;
   font-size: .8rem;
   font-weight: 700;
@@ -318,12 +342,13 @@ a:focus-visible {
 }
 
 .mission-chapter__text strong {
-  color: #fff !important;
+  color: var(--chapter-saber) !important;
   font-size: .98rem;
 }
 
-.mission-chapter:hover .mission-chapter__text strong {
-  color: var(--saber) !important;
+.mission-chapter:hover .mission-chapter__text strong,
+.mission-chapter:focus-visible .mission-chapter__text strong {
+  text-shadow: 0 0 12px var(--chapter-glow);
 }
 
 .mission-chapter__text small {

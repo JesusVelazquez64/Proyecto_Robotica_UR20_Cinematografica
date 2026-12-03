@@ -30,23 +30,23 @@ nav_order: 1
     <p>Secciones del proyecto</p>
   </div>
   <div class="mission-chapter-grid">
-    <a class="mission-chapter" href="{{ '/02-cinematica-inversa/' | relative_url }}">
+    <a class="mission-chapter mission-chapter--green" href="{{ '/02-cinematica-inversa/' | relative_url }}">
       <span class="mission-chapter__number">01</span>
       <span class="mission-chapter__text"><strong>Marco teórico</strong><small>Robótica, transformaciones, D-H, cinemática y trayectorias</small></span>
     </a>
-    <a class="mission-chapter" href="{{ '/01-configuracion-ur20/' | relative_url }}">
+    <a class="mission-chapter mission-chapter--red" href="{{ '/01-configuracion-ur20/' | relative_url }}">
       <span class="mission-chapter__number">02</span>
       <span class="mission-chapter__text"><strong>Configuración del UR20</strong><small>Parámetros cinemáticos y conexión MATLAB–RoboDK</small></span>
     </a>
-    <a class="mission-chapter" href="{{ '/02-setup-robodk/' | relative_url }}">
+    <a class="mission-chapter mission-chapter--purple" href="{{ '/02-setup-robodk/' | relative_url }}">
       <span class="mission-chapter__number">04</span>
       <span class="mission-chapter__text"><strong>Setup de RoboDK</strong><small>Gemelo digital, cámara, modelos y coreografía de la escena</small></span>
     </a>
-    <a class="mission-chapter" href="{{ '/03-integracion-simulink/' | relative_url }}">
+    <a class="mission-chapter mission-chapter--yellow" href="{{ '/03-integracion-simulink/' | relative_url }}">
       <span class="mission-chapter__number">05</span>
       <span class="mission-chapter__text"><strong>Integración MATLAB/Simulink</strong><small>Trayectoria, alternativas cinemáticas y ejecución</small></span>
     </a>
-    <a class="mission-chapter" href="{{ '/05-simulacion-resultados/' | relative_url }}">
+    <a class="mission-chapter mission-chapter--white" href="{{ '/05-simulacion-resultados/' | relative_url }}">
       <span class="mission-chapter__number">06</span>
       <span class="mission-chapter__text"><strong>Simulación y resultados</strong><small>Captura, evaluación y conclusiones</small></span>
     </a>
